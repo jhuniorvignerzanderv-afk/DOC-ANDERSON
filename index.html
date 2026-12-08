@@ -370,7 +370,7 @@
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
       color: #fef3c7;
@@ -641,10 +641,10 @@
       right: 0 !important;
       width: 100% !important;
       z-index: 2200 !important;
-      background: linear-gradient(90deg, #061428 0%, #0d2b4e 50%, #061428 100%) !important;
-      border-bottom: 2px solid #38bdf8 !important;
+      background: linear-gradient(90deg, #3b080e 0%, #0d3b24 50%, #3b080e 100%) !important;
+      border-bottom: 2px solid #facc15 !important;
       padding: 10px 16px !important;
-      box-shadow: 0 10px 30px rgba(3, 12, 28, 0.55) !important;
+      box-shadow: 0 10px 30px rgba(20, 4, 8, 0.6) !important;
     }
     body.room-open-mode .room-back-container {
       display: flex !important;
@@ -661,19 +661,20 @@
       gap: 8px;
       padding: 9px 16px;
       border-radius: 999px;
-      border: 1.5px solid #38bdf8;
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #ffffff;
+      border: 1.5px solid #fde047;
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      color: #ffffff !important;
       font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     body.room-open-mode .btn-back-3d:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, #dc2626, #15803d);
+      box-shadow: 0 10px 24px rgba(250, 204, 21, 0.45);
     }
     body.room-open-mode .room-quick-tabs {
       display: flex;
@@ -707,19 +708,19 @@
       z-index: 2150;
       padding: 12px 20px;
       border-radius: 999px;
-      border: 2px solid #38bdf8;
-      background: linear-gradient(135deg, #061428 0%, #0284c7 100%);
+      border: 2px solid #fde047;
+      background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%);
       color: #ffffff;
       font-family: inherit;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(2, 20, 46, 0.55);
+      box-shadow: 0 12px 30px rgba(15, 5, 8, 0.58), 0 0 18px rgba(220, 38, 38, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     body.room-open-mode .floating-back-3d:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 36px rgba(250, 204, 21, 0.45);
     }
     @media (max-width: 900px) {
       body.room-open-mode {
@@ -781,9 +782,9 @@
       align-items: center;
     }
     .room-qtab {
-      background: rgba(255, 255, 255, 0.07);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fef3c7;
+      border: 1px solid rgba(74, 222, 128, 0.35);
       padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -793,9 +794,10 @@
     }
     .room-qtab:hover,
     .room-qtab.active {
-      background: rgba(245, 158, 11, 0.32);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.85), rgba(21, 128, 61, 0.85));
       color: #ffffff;
-      border-color: #fbbf24;
+      border-color: #fde047;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
     }
 
     /* ==========================================================================
@@ -849,8 +851,8 @@
       animation-delay: 0.8s;
     }
     .xmas-bulb.b-ice {
-      background: #38bdf8;
-      box-shadow: 0 0 14px #38bdf8, 0 0 24px #0284c7;
+      background: #fef2f2;
+      box-shadow: 0 0 14px #fde047, 0 0 24px #ef4444;
       animation-delay: 1.2s;
     }
     @keyframes xmasTwinkle {
@@ -869,8 +871,8 @@
     .xmas-flake {
       position: absolute;
       top: -10%;
-      color: rgba(255, 255, 255, 0.85);
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 14px rgba(250, 204, 21, 0.35);
       user-select: none;
       pointer-events: none;
       animation: xmasSnowFall linear infinite;
@@ -989,16 +991,17 @@
        MASCULINE 3D ORBITAL HUB: DOC.ANDERSON & 6 FLOATING 3D CAPSULES (NAVIDAD)
        ========================================================================== */
     body:not(.room-open-mode) {
-      background: #040914 !important;
+      background: #05130c !important;
     }
     .clinic-3d-section {
-      background: radial-gradient(circle at 58% 48%, #0e2144 0%, #071126 52%, #040812 100%) !important;
+      background: radial-gradient(circle at 58% 48%, #430c14 0%, #0c2f1d 52%, #05130c 100%) !important;
+      border-bottom: 2px solid rgba(239, 68, 68, 0.45) !important;
     }
     .clinic-3d-frame {
       grid-template-columns: 1fr !important;
-      background: #070e1f !important;
-      border: 2px solid rgba(56, 189, 248, 0.48) !important;
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(2, 132, 199, 0.32) !important;
+      background: #071911 !important;
+      border: 2px solid rgba(239, 68, 68, 0.65) !important;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85), 0 0 42px rgba(220, 38, 38, 0.32), 0 0 24px rgba(22, 163, 74, 0.25) !important;
     }
     .clinic-3d-sidebar {
       background: linear-gradient(180deg, #0b162c 0%, #060c1a 100%) !important;
@@ -1025,7 +1028,7 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.45) !important;
     }
     .clinic-3d-stage-wrap {
-      background: radial-gradient(ellipse at 50% 54%, #102a56 0%, #08142c 55%, #040a18 100%) !important;
+      background: radial-gradient(ellipse at 50% 52%, #52101a 0%, #0e3722 48%, #04150d 100%) !important;
       padding: 32px 22px 24px;
       min-height: 600px;
       perspective: 1200px;
@@ -1035,12 +1038,12 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+        linear-gradient(rgba(34, 197, 94, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 68, 68, 0.12) 1px, transparent 1px);
       background-size: 44px 44px;
       transform: perspective(650px) rotateX(48deg) scale(1.35);
       transform-origin: center bottom;
-      opacity: 0.7;
+      opacity: 0.72;
       pointer-events: none;
     }
     .hub3d-orbit-ring {
@@ -1054,14 +1057,14 @@
     .hub3d-orbit-ring.ring-outer {
       width: 680px;
       height: 680px;
-      border: 2px dashed rgba(56, 189, 248, 0.32);
-      box-shadow: 0 0 40px rgba(2, 132, 199, 0.25);
+      border: 2px dashed rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 40px rgba(220, 38, 38, 0.28);
     }
     .hub3d-orbit-ring.ring-inner {
       width: 420px;
       height: 420px;
-      border: 2px solid rgba(250, 204, 21, 0.35);
-      box-shadow: 0 0 35px rgba(250, 204, 21, 0.22);
+      border: 2px solid rgba(34, 197, 94, 0.52);
+      box-shadow: 0 0 36px rgba(22, 163, 74, 0.28), inset 0 0 20px rgba(250, 204, 21, 0.2);
     }
 
     /* 3-Column Orbital Layout */
@@ -1089,9 +1092,9 @@
       height: auto !important;
       border-radius: 20px !important;
       padding: 13px 15px;
-      background: linear-gradient(135deg, rgba(15, 29, 58, 0.88) 0%, rgba(8, 17, 36, 0.94) 100%) !important;
-      border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(2, 132, 199, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      background: linear-gradient(135deg, rgba(10, 48, 28, 0.92) 0%, rgba(5, 25, 15, 0.96) 100%) !important;
+      border: 1.5px solid rgba(34, 197, 94, 0.55) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(22, 163, 74, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
       display: flex !important;
       align-items: center !important;
       justify-content: flex-start !important;
@@ -1113,8 +1116,8 @@
     .hub3d-capsule.highlight-room {
       transform: perspective(900px) rotateY(0deg) translateY(-4px) scale(1.03) !important;
       border-color: #fde047 !important;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.65), 0 0 15px rgba(250, 204, 21, 0.5) !important;
-      background: linear-gradient(135deg, rgba(20, 45, 88, 0.95) 0%, rgba(12, 27, 56, 0.98) 100%) !important;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.82), 0 0 28px rgba(220, 38, 38, 0.62), 0 0 16px rgba(34, 197, 94, 0.48) !important;
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.94) 0%, rgba(12, 54, 33, 0.97) 100%) !important;
     }
     .cap3d-thumb {
       position: relative;
@@ -1123,9 +1126,9 @@
       border-radius: 15px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2px solid rgba(56, 189, 248, 0.6);
+      border: 2px solid rgba(250, 204, 21, 0.65);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-      background: #0f172a;
+      background: #062114;
     }
     .cap3d-thumb img {
       width: 100%;
@@ -1137,9 +1140,9 @@
       position: absolute;
       bottom: 3px;
       right: 3px;
-      background: rgba(15, 23, 42, 0.9);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(6, 44, 27, 0.94);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.7);
       font-size: 0.66rem;
       font-weight: 800;
       padding: 1px 5px;
@@ -1155,15 +1158,44 @@
       font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.05em;
-      color: #38bdf8;
+      color: #86efac;
       text-transform: uppercase;
       margin-bottom: 2px;
     }
-    .hub3d-capsule.cap-emerald .cap3d-tag { color: #34d399; }
-    .hub3d-capsule.cap-emerald { border-color: rgba(16, 185, 129, 0.55) !important; }
-    .hub3d-capsule.cap-yape .cap3d-tag { color: #e879f9; }
-    .hub3d-capsule.cap-yape { border-color: rgba(168, 85, 247, 0.55) !important; }
-    .hub3d-capsule.cap-gold .cap3d-tag { color: #facc15; }
+    .hub3d-capsule.cap-cyan,
+    .hub3d-capsule.cap-teal,
+    .hub3d-capsule.cap-emerald {
+      background: linear-gradient(135deg, rgba(10, 54, 32, 0.94) 0%, rgba(5, 29, 17, 0.97) 100%) !important;
+      border-color: rgba(34, 197, 94, 0.65) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(22, 163, 74, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    .hub3d-capsule.cap-cyan .cap3d-tag,
+    .hub3d-capsule.cap-teal .cap3d-tag,
+    .hub3d-capsule.cap-emerald .cap3d-tag { color: #86efac; }
+    .hub3d-capsule.cap-cyan .cap3d-num,
+    .hub3d-capsule.cap-teal .cap3d-num,
+    .hub3d-capsule.cap-emerald .cap3d-num {
+      background: #062c1b;
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.72);
+    }
+    .hub3d-capsule.cap-blue,
+    .hub3d-capsule.cap-gold,
+    .hub3d-capsule.cap-yape {
+      background: linear-gradient(135deg, rgba(112, 18, 26, 0.94) 0%, rgba(60, 8, 14, 0.97) 100%) !important;
+      border-color: rgba(248, 113, 113, 0.68) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.68), 0 0 24px rgba(220, 38, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    .hub3d-capsule.cap-blue .cap3d-tag,
+    .hub3d-capsule.cap-yape .cap3d-tag,
+    .hub3d-capsule.cap-gold .cap3d-tag { color: #fde047; }
+    .hub3d-capsule.cap-blue .cap3d-num,
+    .hub3d-capsule.cap-yape .cap3d-num,
+    .hub3d-capsule.cap-gold .cap3d-num {
+      background: #450a0a;
+      color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.75);
+    }
     .cap3d-info h3 {
       font-size: 0.98rem;
       font-weight: 800;
@@ -1173,7 +1205,7 @@
     }
     .cap3d-info p {
       font-size: 0.76rem;
-      color: #94a3b8;
+      color: #f1f5f9;
       margin: 0 0 6px;
       line-height: 1.35;
     }
@@ -1233,9 +1265,9 @@
       height: 245px;
       bottom: 35px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(2, 132, 199, 0.18) 55%, rgba(15, 23, 42, 0) 75%);
-      border: 2.5px solid rgba(56, 189, 248, 0.75);
-      box-shadow: 0 0 45px rgba(56, 189, 248, 0.6), inset 0 0 25px rgba(250, 204, 21, 0.35);
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.48) 0%, rgba(22, 163, 74, 0.28) 55%, rgba(5, 19, 12, 0) 76%);
+      border: 2.5px solid rgba(250, 204, 21, 0.78);
+      box-shadow: 0 0 45px rgba(220, 38, 38, 0.55), 0 0 28px rgba(34, 197, 94, 0.45), inset 0 0 25px rgba(250, 204, 21, 0.35);
       z-index: 1;
     }
     .hub3d-main-avatar {
@@ -1244,7 +1276,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.5));
     }
     .hub3d-tree-left,
     .hub3d-tree-right {
@@ -1287,9 +1319,9 @@
       width: 240px;
       height: 44px;
       border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(56, 189, 248, 0.5) 0%, rgba(2, 132, 199, 0.15) 65%, transparent 80%);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 30px #0284c7;
+      background: radial-gradient(ellipse, rgba(22, 163, 74, 0.52) 0%, rgba(220, 38, 38, 0.2) 65%, transparent 80%);
+      border: 2px solid #22c55e;
+      box-shadow: 0 0 28px #16a34a, 0 0 18px rgba(239, 68, 68, 0.5);
     }
     .pedestal-ring-2 {
       position: absolute;
@@ -1302,9 +1334,9 @@
       position: relative;
       z-index: 4;
       margin-top: 2px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      border: 2px solid #38bdf8;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%);
+      border: 2px solid #facc15;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 22px rgba(220, 38, 38, 0.45), 0 0 14px rgba(34, 197, 94, 0.4);
       border-radius: 18px;
       padding: 8px 16px;
       display: inline-flex;
@@ -1327,7 +1359,7 @@
     }
     .hub3d-doctor-badge span {
       display: block;
-      color: #38bdf8;
+      color: #fde047;
       font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -1373,31 +1405,54 @@
       font-size: 0.78rem !important;
     }
     .hub3d-capsule.cap-prod {
-      border-color: rgba(34, 211, 238, 0.58) !important;
+      background: linear-gradient(135deg, rgba(10, 54, 32, 0.94) 0%, rgba(5, 29, 17, 0.97) 100%) !important;
+      border-color: rgba(74, 222, 128, 0.7) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(22, 163, 74, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
     }
     .hub3d-capsule.cap-prod .cap3d-tag {
-      color: #67e8f9;
+      color: #86efac;
+    }
+    .hub3d-capsule.cap-prod .cap3d-num {
+      background: #062c1b;
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.72);
     }
     .hub3d-capsule.cap-social {
-      border-color: rgba(244, 114, 182, 0.6) !important;
-      background: linear-gradient(135deg, rgba(17, 24, 59, 0.92) 0%, rgba(28, 16, 48, 0.96) 100%) !important;
+      border-color: rgba(250, 204, 21, 0.72) !important;
+      background: linear-gradient(135deg, rgba(110, 17, 24, 0.95) 0%, rgba(12, 54, 33, 0.97) 100%) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72), 0 0 26px rgba(220, 38, 38, 0.3), 0 0 18px rgba(22, 163, 74, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
     }
     .hub3d-capsule.cap-social .cap3d-tag {
-      color: #f472b6;
+      color: #fde047;
+    }
+    .hub3d-capsule.cap-social .cap3d-num {
+      background: #7f1d1d;
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.75);
     }
     .hub3d-capsule.cap-prod .cap3d-thumb {
       background: #ffffff;
+    }
+    .cap3d-cta {
+      color: #fde047 !important;
+      font-weight: 800;
+    }
+    .clinic-3d-badge {
+      background: linear-gradient(135deg, #991b1b 0%, #14532d 100%) !important;
+      border: 1.5px solid #fde047 !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 24px rgba(153, 27, 27, 0.45), 0 0 16px rgba(22, 163, 74, 0.35) !important;
     }
 
     /* ==========================================================================
        05 · PRODUCTOS ODONTOLÓGICOS (NECESERES VITIS DEL PPT)
        ========================================================================== */
     .prod-xmas-banner {
-      background: linear-gradient(135deg, #061428 0%, #0d2b4e 60%, #134e4a 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #691016 0%, #14532d 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
       border-radius: 18px;
       padding: 16px 20px;
-      color: #e0f2fe;
+      color: #fef3c7;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1405,7 +1460,7 @@
       gap: 12px;
       margin: 0 auto 22px;
       max-width: 1120px;
-      box-shadow: 0 12px 28px rgba(6, 20, 40, 0.14);
+      box-shadow: 0 12px 28px rgba(69, 10, 10, 0.22);
     }
     .prod-filters {
       display: flex;
@@ -1428,10 +1483,10 @@
     }
     .prod-filter-btn:hover,
     .prod-filter-btn.active {
-      background: linear-gradient(135deg, #0284c7, #0f172a);
+      background: linear-gradient(135deg, #991b1b, #14532d);
       color: #ffffff;
-      border-color: #0284c7;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      border-color: #facc15;
+      box-shadow: 0 6px 16px rgba(153, 27, 27, 0.25);
     }
     .prod-grid {
       display: grid;
@@ -1451,8 +1506,8 @@
     }
     .prod-card:hover {
       transform: translateY(-4px);
-      border-color: #38bdf8;
-      box-shadow: 0 18px 36px rgba(2, 132, 199, 0.14);
+      border-color: #dc2626;
+      box-shadow: 0 18px 36px rgba(153, 27, 27, 0.14);
     }
     .prod-card.hidden-prod {
       display: none !important;
@@ -1656,9 +1711,6 @@
       <div class="clinic-3d-badge" style="background:linear-gradient(135deg, rgba(185,28,28,0.9), rgba(21,128,61,0.9)); border-color:#fde047; color:#ffffff;">
         <span>🎄🎅 ¡Feliz Navidad te desea Doc.Anderson Johel Pompa! • Hub 3D Interactivo ✨</span>
       </div>
-      <span style="font-size:0.86rem; color:#bae6fd; font-weight:700;">
-        👆 Toca cualquier Cápsula 3D o a Doc.Anderson en el centro para abrir su información
-      </span>
     </div>
 
     <div class="clinic-3d-frame">
