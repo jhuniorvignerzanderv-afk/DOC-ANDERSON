@@ -612,6 +612,10 @@
     }
 
     /* When a room is clicked (.room-open-mode): hide the 3D map and show ONLY that room's sections */
+    body.room-open-mode {
+      padding-top: 86px !important;
+      overflow-x: hidden;
+    }
     body.room-open-mode .clinic-3d-section,
     body.room-open-mode .top-bar,
     body.room-open-mode .navbar {
@@ -624,16 +628,123 @@
     body.room-open-mode .footer:not(.room-active-section) {
       display: none !important;
     }
+    body.room-open-mode [id] {
+      scroll-margin-top: 88px;
+    }
 
-    /* Sticky Top Return-to-3D Bar when viewing an opened room */
-    .room-back-bar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: linear-gradient(90deg, #16110d 0%, #241c15 50%, #16110d 100%);
-      border-bottom: 2px solid #f59e0b;
-      padding: 12px 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    /* Fixed Top Return-to-3D Bar when viewing an opened room (never scrolls away) */
+    .room-back-bar,
+    body.room-open-mode .room-back-bar {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 2200 !important;
+      background: linear-gradient(90deg, #061428 0%, #0d2b4e 50%, #061428 100%) !important;
+      border-bottom: 2px solid #38bdf8 !important;
+      padding: 10px 16px !important;
+      box-shadow: 0 10px 30px rgba(3, 12, 28, 0.55) !important;
+    }
+    body.room-open-mode .room-back-container {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    body.room-open-mode .btn-back-3d {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.room-open-mode .btn-back-3d:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.5);
+    }
+    body.room-open-mode .room-quick-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      min-width: 0;
+    }
+    body.room-open-mode .room-quick-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    body.room-open-mode .room-qtab {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Persistent floating Back-to-3D button inside opened rooms */
+    .floating-back-3d {
+      display: none !important;
+    }
+    body.room-open-mode .floating-back-3d {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 8px;
+      position: fixed;
+      left: 22px;
+      bottom: 24px;
+      z-index: 2150;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      background: linear-gradient(135deg, #061428 0%, #0284c7 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(2, 20, 46, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.room-open-mode .floating-back-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.45);
+    }
+    @media (max-width: 900px) {
+      body.room-open-mode {
+        padding-top: 112px !important;
+      }
+      body.room-open-mode [id] {
+        scroll-margin-top: 118px;
+      }
+      body.room-open-mode .room-back-bar {
+        padding: 8px 12px !important;
+      }
+      body.room-open-mode .room-back-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      body.room-open-mode .btn-back-3d {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+      body.room-open-mode .floating-back-3d {
+        display: none !important;
+      }
     }
     .room-back-container {
       max-width: 1240px;
@@ -1241,6 +1352,251 @@
         transform: none !important;
       }
     }
+
+    /* 7th Centered 3D Capsule Row + Specific Accent Glows */
+    .clinic-3d-stage-wrap {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .hub3d-bottom-row {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 500px;
+      margin: 18px auto 0;
+    }
+    body.room-open-mode .room-qtab {
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+    }
+    .hub3d-capsule.cap-prod {
+      border-color: rgba(34, 211, 238, 0.58) !important;
+    }
+    .hub3d-capsule.cap-prod .cap3d-tag {
+      color: #67e8f9;
+    }
+    .hub3d-capsule.cap-social {
+      border-color: rgba(244, 114, 182, 0.6) !important;
+      background: linear-gradient(135deg, rgba(17, 24, 59, 0.92) 0%, rgba(28, 16, 48, 0.96) 100%) !important;
+    }
+    .hub3d-capsule.cap-social .cap3d-tag {
+      color: #f472b6;
+    }
+    .hub3d-capsule.cap-prod .cap3d-thumb {
+      background: #ffffff;
+    }
+
+    /* ==========================================================================
+       05 · PRODUCTOS ODONTOLÓGICOS (NECESERES VITIS DEL PPT)
+       ========================================================================== */
+    .prod-xmas-banner {
+      background: linear-gradient(135deg, #061428 0%, #0d2b4e 60%, #134e4a 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 18px;
+      padding: 16px 20px;
+      color: #e0f2fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto 22px;
+      max-width: 1120px;
+      box-shadow: 0 12px 28px rgba(6, 20, 40, 0.14);
+    }
+    .prod-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .prod-filter-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .prod-filter-btn:hover,
+    .prod-filter-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0f172a);
+      color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .prod-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .prod-card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+      box-shadow: 0 18px 36px rgba(2, 132, 199, 0.14);
+    }
+    .prod-card.hidden-prod {
+      display: none !important;
+    }
+    .prod-img-box {
+      position: relative;
+      background: #ffffff;
+      padding: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: zoom-in;
+      text-align: center;
+    }
+    .prod-img-box img {
+      width: 100%;
+      height: 215px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .prod-card:hover .prod-img-box img {
+      transform: scale(1.03);
+    }
+    .prod-color-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+    .prod-color-pill.pink { background: #db2777; }
+    .prod-color-pill.green { background: #15803d; }
+    .prod-color-pill.cera { background: #0284c7; }
+    .prod-zoom-chip {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: rgba(224, 242, 254, 0.92);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .prod-body {
+      padding: 18px 18px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-code {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0284c7;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .prod-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .prod-sub {
+      font-size: 0.82rem;
+      color: #475569;
+      margin: 0 0 10px;
+    }
+    .prod-items-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      font-size: 0.83rem;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .prod-items-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.35;
+    }
+    .prod-items-list li::before {
+      content: '✓';
+      color: #10b981;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .prod-footer {
+      padding: 0 18px 18px;
+    }
+
+    /* ==========================================================================
+       06 · MÉTODOS DE PAGO (YAPE + PLIN + TRANSFERENCIAS)
+       ========================================================================== */
+    .pay-methods-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pay-method-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .pay-pill-yape { background: #9333ea; color: #ffffff; border: 1px solid #d8b4fe; }
+    .pay-pill-plin { background: #0284c7; color: #ffffff; border: 1px solid #7dd3fc; }
+    .pay-pill-bank { background: #0f766e; color: #ffffff; border: 1px solid #5eead4; }
+    .transfer-banks-box {
+      background: rgba(15, 23, 42, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .transfer-banks-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .bank-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -1248,7 +1604,7 @@
   <!-- Top Promotional Bar -->
   <div class="top-bar">
     <span class="top-bar-badge">Promo del Mes</span>
-    <span class="top-bar-text">¡Evaluación + Plan de Sonrisa! Aceptamos Yape 💜</span>
+    <span class="top-bar-text">¡Evaluación + Plan de Sonrisa! Aceptamos Yape, Plin y Transferencias 💳</span>
     <a href="https://wa.me/51983104789?text=Hola%20Doc%20Anderson%2C%20vi%20su%20p%C3%A1gina%20web%20y%20deseo%20reservar%20una%20evaluaci%C3%B3n%20dental%20%F0%9F%A6%B7" target="_blank" rel="noopener">
       📲 +51 983 104 789 →
     </a>
@@ -1263,12 +1619,12 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#mapa-3d">🏥 Mapa 3D</a></li>
-        <li><a href="#especialidades">Especialidades</a></li>
-        <li><a href="#videos-clinica">🎬 Videos</a></li>
-        <li><a href="#galeria">Casos Reales</a></li>
-        <li><a href="#citas">📅 Agendar Cita</a></li>
-        <li><a href="#yape">💜 Pago Yape</a></li>
-        <li><a href="#simuladores">✨ Simulador 3D</a></li>
+        <li><a href="#especialidades">Servicios</a></li>
+        <li><a href="#simuladores">✨ Tratamientos</a></li>
+        <li><a href="#videos-clinica">🎬 Procedimientos</a></li>
+        <li><a href="#productos">🪥 Productos</a></li>
+        <li><a href="#yape">💳 Pagos</a></li>
+        <li><a href="#redes-sociales">📱 Redes</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1284,8 +1640,8 @@
         <a href="https://wa.me/51983104789?text=Hola%20Doc%20Anderson%2C%20quisiera%20agendar%20una%20cita%20odontol%C3%B3gica%20por%20favor%20%F0%9F%A6%B7" target="_blank" rel="noopener" class="btn btn-whatsapp nav-btn-compact">
           <span>💬 Cita</span>
         </a>
-        <a href="#yape" class="btn btn-yape nav-btn-compact" title="Pagar con Yape después de agendar">
-          <span>💜 Yape</span>
+        <a href="#yape" class="btn btn-yape nav-btn-compact" title="Pagar con Yape, Plin o Transferencia">
+          <span>💳 Pagos</span>
         </a>
       </div>
     </div>
@@ -1319,27 +1675,31 @@
           <nav class="clinic-3d-nav">
             <a href="#hero-principal" class="c3d-nav-btn active" data-room="room-inicio">
               <span class="c3d-nav-icon">🏠</span>
-              <span>1. INICIO</span>
+              <span>01. Inicio y bienvenida</span>
             </a>
             <a href="#especialidades" class="c3d-nav-btn" data-room="room-servicios">
               <span class="c3d-nav-icon">🦷</span>
-              <span>2. SERVICIOS (1-9)</span>
+              <span>02. Servicios odontológicos</span>
             </a>
-            <a href="#videos-clinica" class="c3d-nav-btn" data-room="room-conocenos">
+            <a href="#simuladores" class="c3d-nav-btn" data-room="room-tratamientos">
+              <span class="c3d-nav-icon">✨</span>
+              <span>03. Conoce nuestros tratamientos</span>
+            </a>
+            <a href="#videos-clinica" class="c3d-nav-btn" data-room="room-procedimientos">
               <span class="c3d-nav-icon">🎬</span>
-              <span>3. VIDEOS & REDES</span>
+              <span>04. Procedimientos odontológicos</span>
             </a>
-            <a href="#galeria" class="c3d-nav-btn" data-room="room-instalaciones">
-              <span class="c3d-nav-icon">🏢</span>
-              <span>4. INSTALACIONES & 3D</span>
+            <a href="#productos" class="c3d-nav-btn" data-room="room-productos">
+              <span class="c3d-nav-icon">🪥</span>
+              <span>05. Productos odontológicos</span>
             </a>
-            <a href="#citas" class="c3d-nav-btn" data-room="room-citas">
-              <span class="c3d-nav-icon">📅</span>
-              <span>5. AGENDAR CITA</span>
+            <a href="#yape" class="c3d-nav-btn" data-room="room-pagos">
+              <span class="c3d-nav-icon">💳</span>
+              <span>06. Métodos de pago (Plin, Yape y Transferencias)</span>
             </a>
-            <a href="#yape" class="c3d-nav-btn" data-room="room-ubicacion">
-              <span class="c3d-nav-icon">💜</span>
-              <span>6. PAGO YAPE & DUDAS</span>
+            <a href="#redes-sociales" class="c3d-nav-btn" data-room="room-redes">
+              <span class="c3d-nav-icon">📱</span>
+              <span>07. Redes sociales</span>
             </a>
           </nav>
         </div>
@@ -1392,49 +1752,49 @@
         <div class="hub3d-orbit-ring ring-outer" aria-hidden="true"></div>
         <div class="hub3d-orbit-ring ring-inner" aria-hidden="true"></div>
 
-        <!-- 3-Column 3D Orbital Layout: Left 3 Capsules | Giant Center Doc.Anderson | Right 3 Capsules -->
+        <!-- 3-Column 3D Orbital Layout: Left 3 Capsules (01-03) | Giant Center Doc.Anderson | Right 3 Capsules (04-06) + Capsule 07 Bottom Center -->
         <div class="hub3d-orbital-grid">
-          <!-- LEFT COLUMN: 3 Floating 3D Capsules -->
+          <!-- LEFT COLUMN: Capsules 01, 02, 03 -->
           <div class="hub3d-col hub3d-col-left">
-            <!-- Capsule 1: INICIO -->
+            <!-- Capsule 01: Inicio y bienvenida -->
             <a href="#hero-principal" class="c3d-hotspot hub3d-capsule cap-cyan" id="room-inicio">
               <div class="cap3d-thumb">
-                <img src="foto5.jpg" alt="Inicio Doc.Anderson" />
+                <img src="foto5.jpg" alt="Inicio y Bienvenida Doc.Anderson" />
                 <span class="cap3d-num">01</span>
               </div>
               <div class="cap3d-info">
                 <div class="cap3d-tag">🏠 RECEPCIÓN 3D • NAVIDAD</div>
-                <h3>INICIO & BIENVENIDA</h3>
+                <h3>Inicio y bienvenida</h3>
                 <p>Conoce a Doc.Anderson Johel Pompa y mira nuestras historias clínicas.</p>
                 <span class="cap3d-cta">Ingresar a Inicio →</span>
               </div>
             </a>
 
-            <!-- Capsule 2: SERVICIOS (1-9) -->
+            <!-- Capsule 02: Servicios odontológicos -->
             <a href="#especialidades" class="c3d-hotspot hub3d-capsule cap-blue" id="room-servicios">
               <div class="cap3d-thumb">
-                <img src="foto6.jpg" alt="9 Especialidades Odontológicas" />
+                <img src="foto6.jpg" alt="Servicios Odontológicos del 1 al 9" />
                 <span class="cap3d-num">02</span>
               </div>
               <div class="cap3d-info">
                 <div class="cap3d-tag">🦷 9 ESPECIALIDADES</div>
-                <h3>SERVICIOS (DEL 1 AL 9)</h3>
+                <h3>Servicios odontológicos</h3>
                 <p>1. Ortodoncia, 2. Estética, 3. Niños, 4. Profilaxis y +35 tratamientos.</p>
-                <span class="cap3d-cta">Ver Especialidades →</span>
+                <span class="cap3d-cta">Ver Servicios →</span>
               </div>
             </a>
 
-            <!-- Capsule 3: CONÓCENOS & VIDEOS -->
-            <a href="#videos-clinica" class="c3d-hotspot hub3d-capsule cap-teal" id="room-conocenos">
+            <!-- Capsule 03: Conoce nuestros tratamientos -->
+            <a href="#simuladores" class="c3d-hotspot hub3d-capsule cap-teal" id="room-tratamientos">
               <div class="cap3d-thumb">
-                <img src="foto3.jpg" alt="Videos en Consultorio" />
+                <img src="foto2.jpg" alt="Conoce Nuestros Tratamientos y Simulador 3D" />
                 <span class="cap3d-num">03</span>
               </div>
               <div class="cap3d-info">
-                <div class="cap3d-tag">🎬 2 VIDEOS EN VIVO</div>
-                <h3>CONÓCENOS & VIDEOS</h3>
-                <p>Videos reales de Ortodoncia y Profilaxis + TikTok, Facebook e Instagram.</p>
-                <span class="cap3d-cta">Reproducir Videos →</span>
+                <div class="cap3d-tag">✨ SIMULADOR 3D & NIÑOS</div>
+                <h3>Conoce nuestros tratamientos</h3>
+                <p>Simulador interactivo de sonrisa, colores de brackets y odontopediatría.</p>
+                <span class="cap3d-cta">Explorar Tratamientos →</span>
               </div>
             </a>
           </div>
@@ -1480,56 +1840,72 @@
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: 3 Floating 3D Capsules -->
+          <!-- RIGHT COLUMN: Capsules 04, 05, 06 -->
           <div class="hub3d-col hub3d-col-right">
-            <!-- Capsule 4: INSTALACIONES & SIMULADOR 3D -->
-            <a href="#galeria" class="c3d-hotspot hub3d-capsule cap-gold" id="room-instalaciones">
+            <!-- Capsule 04: Procedimientos odontológicos -->
+            <a href="#videos-clinica" class="c3d-hotspot hub3d-capsule cap-gold" id="room-procedimientos">
               <div class="cap3d-thumb">
-                <img src="foto2.jpg" alt="Instalaciones y Odontopediatría" />
+                <img src="foto3.jpg" alt="Procedimientos Odontológicos en Consultorio" />
                 <span class="cap3d-num">04</span>
               </div>
               <div class="cap3d-info">
-                <div class="cap3d-tag">🏢 GALERÍA & SIMULADOR 3D</div>
-                <h3>INSTALACIONES & CASOS</h3>
-                <p>Fotos reales, Odontopediatría sin miedo y Simulador 3D de Sonrisa.</p>
-                <span class="cap3d-cta">Explorar Galería 3D →</span>
+                <div class="cap3d-tag">🎬 VIDEOS & CASOS REALES</div>
+                <h3>Procedimientos odontológicos</h3>
+                <p>Videos en vivo de Ortodoncia y Profilaxis + galería clínica real paso a paso.</p>
+                <span class="cap3d-cta">Ver Procedimientos →</span>
               </div>
             </a>
 
-            <!-- Capsule 5: AGENDAR CITA (PASO 1) -->
-            <a href="#citas" class="c3d-hotspot hub3d-capsule cap-emerald" id="room-citas">
+            <!-- Capsule 05: Productos odontológicos (Neceseres VITIS) -->
+            <a href="#productos" class="c3d-hotspot hub3d-capsule cap-prod" id="room-productos">
               <div class="cap3d-thumb">
-                <img src="foto1.jpg" alt="Agendar Cita Odontológica" />
+                <img src="prod-encias.jpg" alt="Productos Odontológicos y Neceseres VITIS" />
                 <span class="cap3d-num">05</span>
               </div>
               <div class="cap3d-info">
-                <div class="cap3d-tag">📅 PASO 1 • RESERVA ONLINE</div>
-                <h3>AGENDAR CITA EN 30s</h3>
-                <p>Elige tu tratamiento, día y turno para confirmar tu cita por WhatsApp.</p>
-                <span class="cap3d-cta">Agendar mi Cita →</span>
+                <div class="cap3d-tag">🪥 CATÁLOGO • 9 NECESERES</div>
+                <h3>Productos odontológicos</h3>
+                <p>Neceseres VITIS completos: Ortodoncia, Encías, Blanqueadora, Sensible, Niños e Implantes.</p>
+                <span class="cap3d-cta">Ver Neceseres →</span>
               </div>
             </a>
 
-            <!-- Capsule 6: PAGO YAPE & CONTACTO (PASO 2) -->
-            <a href="#yape" class="c3d-hotspot hub3d-capsule cap-yape" id="room-ubicacion">
+            <!-- Capsule 06: Métodos de pago (Plin, Yape y Transferencias) -->
+            <a href="#yape" class="c3d-hotspot hub3d-capsule cap-yape" id="room-pagos">
               <div class="cap3d-thumb">
-                <img src="yape.jpg" onerror="this.onerror=null;this.src='YAPE.jpeg';" alt="Pago con QR Oficial de Yape" />
+                <img src="yape.jpg" onerror="this.onerror=null;this.src='YAPE.jpeg';" alt="Métodos de Pago: Plin, Yape y Transferencias" />
                 <span class="cap3d-num">06</span>
               </div>
               <div class="cap3d-info">
-                <div class="cap3d-tag">💜 PASO 2 • YAPE VERIFICADO</div>
-                <h3>PAGO YAPE & PREGUNTAS</h3>
-                <p>Escanea el QR oficial de Yape (983 104 789) después de agendar tu cita.</p>
-                <span class="cap3d-cta">Ver QR de Yape →</span>
+                <div class="cap3d-tag">💳 PLIN • YAPE • TRANSFERENCIAS</div>
+                <h3>Métodos de pago <span style="font-size:0.84em; font-weight:700; color:#e879f9;">(Plin, Yape y Transferencias)</span></h3>
+                <p>Aceptamos Plin, Yape (983 104 789) y transferencias bancarias rápidas.</p>
+                <span class="cap3d-cta">Ver Métodos de Pago →</span>
               </div>
             </a>
           </div>
+        </div>
+
+        <!-- BOTTOM CENTERED 7th CAPSULE: 07 Redes sociales -->
+        <div class="hub3d-bottom-row">
+          <a href="#redes-sociales" class="c3d-hotspot hub3d-capsule cap-social" id="room-redes">
+            <div class="cap3d-thumb">
+              <img src="foto5.jpg" alt="Redes Sociales Doc.Anderson Johel Pompa" />
+              <span class="cap3d-num">07</span>
+            </div>
+            <div class="cap3d-info">
+              <div class="cap3d-tag">📱 TIKTOK • INSTAGRAM • FACEBOOK</div>
+              <h3>Redes sociales</h3>
+              <p>Síguenos en @andersonjohel, @anderson.johel y Facebook para casos diarios y consejos.</p>
+              <span class="cap3d-cta">Abrir Redes Sociales →</span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sticky Top Bar shown ONLY when a 3D Room is opened -->
+  <!-- Fixed Top Bar shown ONLY when a 3D Room is opened -->
   <div class="room-back-bar" id="roomBackBar">
     <div class="room-back-container">
       <button type="button" class="btn-back-3d" id="closeRoomTo3dBtn">
@@ -1537,12 +1913,14 @@
       </button>
 
       <div class="room-quick-tabs" id="roomQuickTabs">
-        <button type="button" class="room-qtab" data-open-room="room-inicio">🏠 Inicio</button>
-        <button type="button" class="room-qtab" data-open-room="room-servicios">🦷 Servicios (1-9)</button>
-        <button type="button" class="room-qtab" data-open-room="room-conocenos">🎬 Conócenos & Videos</button>
-        <button type="button" class="room-qtab" data-open-room="room-instalaciones">🏢 Instalaciones</button>
-        <button type="button" class="room-qtab" data-open-room="room-citas">📅 Agendar Cita</button>
-        <button type="button" class="room-qtab" data-open-room="room-ubicacion">💜 Yape & Contacto</button>
+        <button type="button" class="room-qtab" data-open-room="room-inicio">🏠 01. Inicio y bienvenida</button>
+        <button type="button" class="room-qtab" data-open-room="room-servicios">🦷 02. Servicios</button>
+        <button type="button" class="room-qtab" data-open-room="room-tratamientos">✨ 03. Tratamientos</button>
+        <button type="button" class="room-qtab" data-open-room="room-procedimientos">🎬 04. Procedimientos</button>
+        <button type="button" class="room-qtab" data-open-room="room-productos">🪥 05. Productos</button>
+        <button type="button" class="room-qtab" data-open-room="room-pagos">💳 06. Pagos (Plin/Yape/Transf.)</button>
+        <button type="button" class="room-qtab" data-open-room="room-redes">📱 07. Redes sociales</button>
+        <button type="button" class="room-qtab" data-open-room="room-citas">📅 Citas</button>
       </div>
     </div>
   </div>
@@ -2216,6 +2594,267 @@
     </div>
   </section>
 
+  <!-- 05 · PRODUCTOS ODONTOLÓGICOS (Catálogo completo de Neceseres VITIS del PPT) -->
+  <section class="section" id="productos">
+    <div class="section-header">
+      <span class="section-tag">Apartado 05 • Línea Original VITIS</span>
+      <h2>Productos Odontológicos: Neceseres Especializados 🪥</h2>
+      <p>Kits de higiene bucal seleccionados por el <strong>Dr. Anderson Johel Pompa</strong> para cada necesidad: ortodoncia, encías, implantes, blanqueamiento y niños.</p>
+    </div>
+
+    <div class="prod-xmas-banner">
+      <div>
+        <strong style="font-size:1rem; color:#fde047;">🎁 Regala Salud Bucal esta Navidad • Stock en Consultorio</strong>
+        <div style="font-size:0.86rem; color:#cbd5e1; margin-top:3px;">Elige tu neceser y solicítalo por WhatsApp. Aceptamos Yape, Plin y transferencias.</div>
+      </div>
+      <a href="#yape" class="btn btn-primary" style="padding:9px 16px; font-size:0.84rem; white-space:nowrap;">💳 Ver Métodos de Pago</a>
+    </div>
+
+    <div class="prod-filters" id="prodFilters">
+      <button type="button" class="prod-filter-btn active" data-prod-cat="all">Todos los Neceseres (9)</button>
+      <button type="button" class="prod-filter-btn" data-prod-cat="ortodoncia">😁 Ortodoncia (2)</button>
+      <button type="button" class="prod-filter-btn" data-prod-cat="encias">🌿 Encías e Implantes (2)</button>
+      <button type="button" class="prod-filter-btn" data-prod-cat="estetica">✨ Blanqueadora y Sensible (2)</button>
+      <button type="button" class="prod-filter-btn" data-prod-cat="ninos">🧒 Niños y Junior (2)</button>
+      <button type="button" class="prod-filter-btn" data-prod-cat="diario">💧 Uso Diario (1)</button>
+    </div>
+
+    <div class="prod-grid" id="prodGrid">
+      <!-- 1. Neceser Encías -->
+      <article class="prod-card" data-prod-cat="encias">
+        <div class="prod-img-box" data-prod-img="prod-encias.jpg" data-prod-title="Neceser VITIS Encías con Interprox (Fucsia)">
+          <span class="prod-color-pill pink">Estuche Fucsia • 5 piezas</span>
+          <img src="prod-encias.jpg" alt="Neceser VITIS Encías con Interprox" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER VITIS ENCÍAS CON INTERPROX</div>
+          <h3>Neceser Encías</h3>
+          <p class="prod-sub">Cuidado diario de encías delicadas y prevención de sangrado.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Fucsia VITIS</li>
+            <li>1 Interprox Plus 2G Micro unid.</li>
+            <li>1 Vitis Encías Pasta 15 ml</li>
+            <li>1 Vitis Encías Colutorio 30 ml</li>
+            <li>1 Vitis Cepillo Encías</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20Enc%C3%ADas%20VITIS*%20(Estuche%20Fucsia).%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Encías
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Neceser Orthodontic Sin Cera -->
+      <article class="prod-card" data-prod-cat="ortodoncia">
+        <div class="prod-img-box" data-prod-img="prod-ortho-sincera.jpg" data-prod-title="Neceser VITIS Orthodontic c/Monotip Sin Cera (Verde)">
+          <span class="prod-color-pill green">Estuche Verde • 6 piezas</span>
+          <img src="prod-ortho-sincera.jpg" alt="Neceser Orthodontic Sin Cera" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER ORTHODONTIC C/MONOTIP SIN CERA</div>
+          <h3>Neceser Orthodontic (Sin Cera)</h3>
+          <p class="prod-sub">Higiene integral especializada para portadores de brackets.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Verde VITIS</li>
+            <li>1 Interprox Plus 2G Micro unid.</li>
+            <li>1 Vitis Cepillo Orthodontic</li>
+            <li>1 Vitis Monotip Celofán</li>
+            <li>1 Vitis Orthodontic Colutorio 30 ml</li>
+            <li>1 Vitis Orthodontic Pasta 15 ml</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20Orthodontic%20Sin%20Cera*%20(Estuche%20Verde).%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Orthodontic (Sin Cera)
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Neceser Orthodontic Con Cera -->
+      <article class="prod-card" data-prod-cat="ortodoncia">
+        <div class="prod-img-box" data-prod-img="prod-ortho-concera.jpg" data-prod-title="Neceser VITIS Orthodontic c/Monotip Con Cera (Verde)">
+          <span class="prod-color-pill cera">Estuche Verde • Incluye Cera ⭐</span>
+          <img src="prod-ortho-concera.jpg" alt="Neceser Orthodontic Con Cera" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER ORTHODONTIC C/MONOTIP CON CERA</div>
+          <h3>Neceser Orthodontic (Con Cera)</h3>
+          <p class="prod-sub">Kit completo de ortodoncia más cera protectora contra rozaduras.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Verde VITIS</li>
+            <li>1 Interprox Plus 2G Micro unid.</li>
+            <li>1 Vitis Cepillo Orthodontic</li>
+            <li>1 Vitis Monotip Celofán</li>
+            <li>1 Vitis Orthodontic Colutorio 30 ml</li>
+            <li>1 Vitis Orthodontic Pasta 15 ml</li>
+            <li><strong>1 Vitis Cera Orthodontic</strong></li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20Orthodontic%20Con%20Cera*%20(Estuche%20Verde).%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Orthodontic (Con Cera)
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Neceser Blanqueadora -->
+      <article class="prod-card" data-prod-cat="estetica">
+        <div class="prod-img-box" data-prod-img="prod-blanqueadora.jpg" data-prod-title="Neceser VITIS Blanqueadora (Estuche Blanco)">
+          <span class="prod-color-pill">Estuche Blanco • 5 piezas</span>
+          <img src="prod-blanqueadora.jpg" alt="Neceser VITIS Blanqueadora" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER VITIS BLANQUEADORA</div>
+          <h3>Neceser Blanqueadora</h3>
+          <p class="prod-sub">Devuelve el blanco natural sin dañar el esmalte y protege la sensibilidad.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Blanco VITIS</li>
+            <li>1 Vitis Blanqueadora Pasta 15 ml</li>
+            <li>1 Vitis Cepillo Suave</li>
+            <li>1 Interprox Plus 2G Super Micro unid.</li>
+            <li>1 Vitis Sensible Enjuague 30 ml</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20VITIS%20Blanqueadora*.%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Blanqueadora
+          </a>
+        </div>
+      </article>
+
+      <!-- 5. Neceser Sensible -->
+      <article class="prod-card" data-prod-cat="estetica">
+        <div class="prod-img-box" data-prod-img="prod-sensible.jpg" data-prod-title="Neceser VITIS Sensible (Estuche Blanco)">
+          <span class="prod-color-pill">Estuche Blanco • 5 piezas</span>
+          <img src="prod-sensible.jpg" alt="Neceser VITIS Sensible" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER SENSIBLE</div>
+          <h3>Neceser Sensible</h3>
+          <p class="prod-sub">Alivio desde la primera aplicación ante bebidas frías o calientes.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Blanco VITIS</li>
+            <li>1 Vitis Sensible Pasta 15 ml</li>
+            <li>1 Vitis Sensible Enjuague 30 ml</li>
+            <li>1 Vitis Cepillo Sensible</li>
+            <li>1 Interprox Plus 2G Nano unid.</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20VITIS%20Sensible*.%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Sensible
+          </a>
+        </div>
+      </article>
+
+      <!-- 6. Neceser Junior (+6 años) -->
+      <article class="prod-card" data-prod-cat="ninos">
+        <div class="prod-img-box" data-prod-img="prod-junior.jpg" data-prod-title="Neceser VITIS Junior +6 años (Estuche Blanco)">
+          <span class="prod-color-pill">Estuche Blanco • +6 años</span>
+          <img src="prod-junior.jpg" alt="Neceser VITIS Junior" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER VITIS JUNIOR</div>
+          <h3>Neceser Junior</h3>
+          <p class="prod-sub">Higiene para niños desde 6 años con gel dentífrico sabor tutti frutti.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Blanco VITIS</li>
+            <li>1 Vitis Cepillo Junior</li>
+            <li>1 Vitis Junior Gel 75 ml Latam</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20VITIS%20Junior*.%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Junior
+          </a>
+        </div>
+      </article>
+
+      <!-- 7. Neceser Kids (+2 años) -->
+      <article class="prod-card" data-prod-cat="ninos">
+        <div class="prod-img-box" data-prod-img="prod-kids.jpg" data-prod-title="Neceser VITIS Kids +2 años (Estuche Blanco)">
+          <span class="prod-color-pill">Estuche Blanco • +2 años</span>
+          <img src="prod-kids.jpg" alt="Neceser VITIS Kids" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER VITIS KIDS</div>
+          <h3>Neceser Kids</h3>
+          <p class="prod-sub">Diseñado para dientes de leche desde los 2 años, sabor cereza.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Blanco VITIS</li>
+            <li>1 Vitis Cepillo Kids</li>
+            <li>1 Vitis Kids Gel 50 ml Latam</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20VITIS%20Kids*.%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Kids
+          </a>
+        </div>
+      </article>
+
+      <!-- 8. Neceser Implant -->
+      <article class="prod-card" data-prod-cat="encias">
+        <div class="prod-img-box" data-prod-img="prod-implant.jpg" data-prod-title="Neceser VITIS Implant Perú (Estuche Blanco)">
+          <span class="prod-color-pill">Estuche Blanco • 6 piezas</span>
+          <img src="prod-implant.jpg" alt="Neceser VITIS Implant" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER VITIS IMPLANT PERÚ</div>
+          <h3>Neceser Implant</h3>
+          <p class="prod-sub">Cuidado de alta precisión para implantes dentales y tejidos periimplantarios.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Blanco VITIS</li>
+            <li>1 V. Implant Cepillo Brush</li>
+            <li>1 V. Implant Cepillo Monotip</li>
+            <li>1 V. Implant Cepillo Sulcular</li>
+            <li>1 Perio-Aid Int. Care Gel + Enjuague sobre</li>
+            <li>1 Vitis Encías Pasta 15 ml</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20VITIS%20Implant*.%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Implant
+          </a>
+        </div>
+      </article>
+
+      <!-- 9. Neceser Aloe Vera -->
+      <article class="prod-card" data-prod-cat="diario">
+        <div class="prod-img-box" data-prod-img="prod-aloevera.jpg" data-prod-title="Neceser VITIS Aloe Vera (Estuche Verde)">
+          <span class="prod-color-pill green">Estuche Verde • Pasta 100 ml</span>
+          <img src="prod-aloevera.jpg" alt="Neceser VITIS Aloe Vera" loading="lazy" />
+          <span class="prod-zoom-chip">🔍 Ampliar foto</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-code">NECESER ALOE VERA</div>
+          <h3>Neceser Aloe Vera</h3>
+          <p class="prod-sub">Protección diaria completa de boca, dientes y encías con pasta de 100 ml.</p>
+          <ul class="prod-items-list">
+            <li>1 Neceser Verde VITIS</li>
+            <li>1 Vitis Aloe Vera Pasta 100 ml</li>
+            <li>1 Vitis Cepillo Medio</li>
+            <li>1 Interprox 4G Cónico Flow-Pack</li>
+          </ul>
+        </div>
+        <div class="prod-footer">
+          <a href="https://wa.me/51983104789?text=Hola%20Doc.Anderson%20Johel%20Pompa%20%F0%9F%A6%B7%2C%20me%20interesa%20el%20*Neceser%20Aloe%20Vera%20VITIS*.%20%C2%BFMe%20indica%20precio%20y%20disponibilidad%3F" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            💬 Pedir Neceser Aloe Vera
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- PASO 1: Interactive WhatsApp Appointment Generator -->
   <section class="section" id="citas">
     <div class="section-header">
@@ -2368,51 +3007,64 @@
 
     <div style="text-align:center; margin-top:24px;">
       <a href="#yape" class="btn btn-yape" style="padding:14px 28px; font-size:1rem;">
-        <span>💜 Paso 2: ¿Ya agendaste tu cita? Haz clic aquí para Pagar con Yape →</span>
+        <span>💳 Paso 2: ¿Ya agendaste tu cita? Mira nuestros Métodos de Pago (Yape, Plin y Transferencias) →</span>
       </a>
     </div>
   </section>
 
-  <!-- PASO 2: Pagos con Yape (DESPUÉS de haber agendado la cita) -->
+  <!-- PASO 2: Métodos de Pago — Yape, Plin y Transferencias Bancarias -->
   <section class="section" id="yape">
     <div class="section-header">
-      <span class="section-tag">Paso 2 • Pago Fácil Después de Agendar</span>
-      <h2>¿Ya Agendaste tu Cita? Paga Fácil con Yape 💜</h2>
-      <p>Una vez que hayas coordinado tu cita o tratamiento con el <strong>Dr. Anderson Johel</strong>, puedes realizar tu pago de forma rápida y segura escaneando nuestro código QR oficial de <strong>Yape</strong>.</p>
+      <span class="section-tag">Apartado 06 • Métodos de Pago Verificados</span>
+      <h2>Métodos de pago (Plin, Yape y Transferencias) 💳</h2>
+      <p>Una vez que hayas coordinado tu cita, tratamiento o neceser con el <strong>Dr. Anderson Johel</strong>, paga fácil y seguro con <strong>Plin</strong>, <strong>Yape</strong> o <strong>transferencia bancaria</strong>.</p>
     </div>
 
-    <div class="yape-card" style="max-width:780px; margin:0 auto;">
+    <div class="yape-card" style="max-width:860px; margin:0 auto;">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:26px; align-items:center;">
-        <div class="yape-qr-wrapper" id="yapeQrBox" title="Toca para ampliar el QR de Yape" style="margin:0 auto;">
-          <img src="yape.jpg" onerror="this.onerror=null;this.src='YAPE.jpeg';" alt="Código QR Oficial de Yape - Anderson Johel Pompa Castrejón" />
+        <div class="yape-qr-wrapper" id="yapeQrBox" title="Toca para ampliar el QR de Yape / Plin" style="margin:0 auto;">
+          <img src="yape.jpg" onerror="this.onerror=null;this.src='YAPE.jpeg';" alt="Código QR Oficial Yape / Plin - Anderson Johel Pompa Castrejón" />
           <div style="margin-top:8px; font-size:0.8rem; font-weight:800; color:#742284;">
-            🔍 Toca el QR para verlo en pantalla completa
+            🔍 Toca el QR para ampliar (Compatible con Yape y Plin)
           </div>
         </div>
 
         <div>
-          <div class="video-reel-header" style="margin-bottom:10px;">
-            <span class="yape-top-pill">💜 YAPE OFICIAL VERIFICADO</span>
+          <div class="pay-methods-pills">
+            <span class="pay-method-pill pay-pill-yape">💜 Yape</span>
+            <span class="pay-method-pill pay-pill-plin">💙 Plin</span>
+            <span class="pay-method-pill pay-pill-bank">🏦 Transferencias Bancarias</span>
           </div>
-          <h3 style="font-size:1.4rem; margin-bottom:8px; color:#ffffff;">Pago de Citas Confirmadas y Tratamientos</h3>
-          <p style="font-size:0.92rem; color:#f3e8ff; margin-bottom:16px; line-height:1.5;">
-            1️⃣ Primero agenda tu cita arriba.<br/>
-            2️⃣ Escanea el QR desde tu app <strong>Yape</strong> o yapea al número oficial.<br/>
-            3️⃣ Envíanos la captura de tu comprobante por WhatsApp.
+          <h3 style="font-size:1.38rem; margin-bottom:8px; color:#ffffff;">Yape, Plin y Transferencias Directas</h3>
+          <p style="font-size:0.9rem; color:#f3e8ff; margin-bottom:14px; line-height:1.5;">
+            1️⃣ Coordina primero tu cita o pedido de neceser.<br/>
+            2️⃣ Paga escaneando el QR desde <strong>Yape o Plin</strong>, yapea/plinea al número oficial o solicita cuenta bancaria para transferir.<br/>
+            3️⃣ Envíanos la captura de tu constancia por WhatsApp.
           </p>
 
           <div class="yape-holder-box">
-            <span style="display:block; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.05em; color:#e9d5ff; margin-bottom:2px;">Titular Oficial de Yape</span>
+            <span style="display:block; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:#e9d5ff; margin-bottom:2px;">Titular Oficial (Yape / Plin)</span>
             <strong>Anderson Johel Pompa Castrejón</strong>
-            <span>📱 Número Yape / WhatsApp: 983 104 789</span>
+            <span>📱 Número Yape y Plin: 983 104 789</span>
+          </div>
+
+          <div class="transfer-banks-box">
+            <strong style="color:#5eead4;">🏦 También aceptamos Transferencias Bancarias:</strong>
+            <div style="color:#e2e8f0; margin-top:2px;">Pide por WhatsApp el N° de cuenta o CCI de tu banco preferido antes de transferir:</div>
+            <div class="transfer-banks-tags">
+              <span class="bank-chip">BCP</span>
+              <span class="bank-chip">BBVA</span>
+              <span class="bank-chip">Interbank</span>
+              <span class="bank-chip">Scotiabank</span>
+            </div>
           </div>
 
           <div class="yape-actions-grid">
             <button type="button" class="btn-yape-teal" id="copyYapeBtn">
-              📋 Copiar Número: 983 104 789
+              📋 Copiar N° Yape / Plin: 983 104 789
             </button>
-            <a href="https://wa.me/51983104789?text=Hola%20Doc%20Anderson%20%F0%9F%A6%B7%2C%20ya%20agend%C3%A9%20mi%20cita%20y%20le%20env%C3%ADo%20mi%20comprobante%20de%20pago%20por%20*Yape*%20(Titular%3A%20Anderson%20Johel%20Pompa%20Castrej%C3%B3n)%20%F0%9F%92%9C" target="_blank" rel="noopener" class="btn-yape-white">
-              📲 Enviar Comprobante por WhatsApp
+            <a href="https://wa.me/51983104789?text=Hola%20Doc%20Anderson%20%F0%9F%A6%B7%2C%20deseo%20realizar%20una%20*transferencia%20bancaria*%20(o%20pago%20Yape%2FPlin)%20y%20solicito%20el%20N%C2%B0%20de%20cuenta%20%2F%20CCI%20por%20favor%20%F0%9F%8F%A6" target="_blank" rel="noopener" class="btn-yape-white">
+              🏦 Solicitar Cuenta / Enviar Comprobante
             </a>
           </div>
         </div>
@@ -2661,6 +3313,11 @@
     </div>
   </div>
 
+  <!-- Floating Return to 3D CTA (Visible when a room is opened) -->
+  <button type="button" class="floating-back-3d" id="floatingBack3d" aria-label="Volver al recorrido 3D">
+    <span>🏥 ← Volver al Mapa 3D</span>
+  </button>
+
   <!-- Floating WhatsApp CTA (Desktop) -->
   <a href="https://wa.me/51983104789?text=Hola%20Doc%20Anderson%2C%20vengo%20de%20su%20p%C3%A1gina%20web%20y%20deseo%20informaci%C3%B3n%20para%20una%20cita%20%F0%9F%A6%B7" target="_blank" rel="noopener" class="floating-wa">
     <span style="font-size:1.3rem;">💬</span>
@@ -2669,21 +3326,21 @@
 
   <!-- Mobile Bottom App Navigation Bar (Native App Feel on Phones!) -->
   <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
-    <a href="#inicio" class="mb-nav-item active">
-      <span class="mb-icon">🏠</span>
-      <span class="mb-label">Inicio</span>
+    <a href="#mapa-3d" class="mb-nav-item active">
+      <span class="mb-icon">🏥</span>
+      <span class="mb-label">Mapa 3D</span>
     </a>
     <a href="#especialidades" class="mb-nav-item">
       <span class="mb-icon">🦷</span>
       <span class="mb-label">Servicios</span>
     </a>
-    <a href="#citas" class="mb-nav-item">
-      <span class="mb-icon">📅</span>
-      <span class="mb-label">1. Cita</span>
+    <a href="#productos" class="mb-nav-item">
+      <span class="mb-icon">🪥</span>
+      <span class="mb-label">Productos</span>
     </a>
     <a href="#yape" class="mb-nav-item">
-      <span class="mb-icon">💜</span>
-      <span class="mb-label">2. Yape</span>
+      <span class="mb-icon">💳</span>
+      <span class="mb-label">Pagos</span>
     </a>
     <a href="https://wa.me/51983104789?text=Hola%20Doc%20Anderson%2C%20vengo%20de%20su%20web%20y%20quiero%20agendar%20una%20cita%20%F0%9F%A6%B7" target="_blank" rel="noopener" class="mb-nav-item mb-nav-wa">
       <span class="mb-icon">💬</span>
@@ -2722,7 +3379,8 @@
         <h4>Contacto, Redes y Pagos</h4>
         <ul>
           <li><a href="https://wa.me/51983104789" target="_blank" rel="noopener">📱 WhatsApp: +51 983 104 789</a></li>
-          <li><a href="#yape">💜 Yape Oficial: 983 104 789 (Anderson Johel Pompa Castrejón)</a></li>
+          <li><a href="#productos">🪥 Productos Odontológicos (Neceseres VITIS)</a></li>
+          <li><a href="#yape">💳 Métodos de Pago: Yape / Plin (983 104 789) y Transferencias</a></li>
           <li><a href="#video">🎬 Ver Video del Consultorio</a></li>
           <li><a href="https://www.facebook.com/share/1LWpPGCaYX/" target="_blank" rel="noopener">📘 Facebook: Doc Anderson — Odontología Integral</a></li>
           <li><a href="https://www.instagram.com/anderson.johel?psln=dDF1ZGZvemx4YWNv" target="_blank" rel="noopener">📸 Instagram: @anderson.johel</a></li>
@@ -3315,9 +3973,15 @@ const closeRoomTo3dBtn = document.getElementById('closeRoomTo3dBtn');
 const ROOM_SECTIONS_MAP = {
   'room-inicio': ['#inicio', '#hero-principal'],
   'room-servicios': ['#especialidades'],
-  'room-conocenos': ['#videos-clinica', '#redes-sociales'],
-  'room-instalaciones': ['#galeria', '#pediatria', '#simuladores'],
+  'room-tratamientos': ['#simuladores', '#pediatria'],
+  'room-procedimientos': ['#videos-clinica', '#galeria'],
+  'room-productos': ['#productos'],
+  'room-pagos': ['#yape', '#faq-section', '.footer'],
+  'room-redes': ['#redes-sociales'],
   'room-citas': ['#citas'],
+  // Legacy aliases kept for compatibility
+  'room-conocenos': ['#videos-clinica', '#galeria'],
+  'room-instalaciones': ['#galeria', '#pediatria', '#simuladores'],
   'room-ubicacion': ['#yape', '#faq-section', '.footer']
 };
 
@@ -3327,17 +3991,18 @@ const HASH_TO_ROOM = {
   '#hero-principal': 'room-inicio',
   '#especialidades': 'room-servicios',
   '#video': 'room-servicios',
-  '#videos-clinica': 'room-conocenos',
-  '#redes-sociales': 'room-conocenos',
-  '#galeria': 'room-instalaciones',
-  '#pediatria': 'room-instalaciones',
-  '#simuladores': 'room-instalaciones',
-  '#citas': 'room-citas',
-  '#yape': 'room-ubicacion',
-  '#faq-section': 'room-ubicacion'
+  '#simuladores': 'room-tratamientos',
+  '#pediatria': 'room-tratamientos',
+  '#videos-clinica': 'room-procedimientos',
+  '#galeria': 'room-procedimientos',
+  '#productos': 'room-productos',
+  '#yape': 'room-pagos',
+  '#faq-section': 'room-pagos',
+  '#redes-sociales': 'room-redes',
+  '#citas': 'room-citas'
 };
 
-function open3dRoom(roomKey, scrollTargetSelector) {
+function open3dRoom(roomKey, scrollTargetSelector, skipHistory) {
   const selectors = ROOM_SECTIONS_MAP[roomKey];
   if (!selectors) return;
 
@@ -3353,6 +4018,10 @@ function open3dRoom(roomKey, scrollTargetSelector) {
   });
 
   document.body.classList.add('room-open-mode');
+  const rbbEl = document.getElementById('roomBackBar');
+  if (rbbEl && rbbEl.offsetHeight) {
+    document.body.style.setProperty('padding-top', (rbbEl.offsetHeight + 10) + 'px', 'important');
+  }
 
   // Update active state on quick tabs & 3D sidebar
   roomQuickTabs.forEach(t => {
@@ -3362,6 +4031,17 @@ function open3dRoom(roomKey, scrollTargetSelector) {
     b.classList.toggle('active', b.getAttribute('data-room') === roomKey);
   });
 
+  // Sync browser history so phone/browser Back button returns to the 3D hub cleanly
+  if (skipHistory !== true && window.history && typeof window.history.pushState === 'function') {
+    try {
+      if (window.history.state && window.history.state.room) {
+        window.history.replaceState({ room: roomKey }, '', '#' + roomKey);
+      } else {
+        window.history.pushState({ room: roomKey }, '', '#' + roomKey);
+      }
+    } catch (err) {}
+  }
+
   if (scrollTargetSelector) {
     const targetEl = document.querySelector(scrollTargetSelector);
     if (targetEl) {
@@ -3369,17 +4049,49 @@ function open3dRoom(roomKey, scrollTargetSelector) {
       return;
     }
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
-function closeRoomBackTo3d() {
+function closeRoomBackTo3d(fromPopState) {
   document.body.classList.remove('room-open-mode');
+  document.body.style.removeProperty('padding-top');
+  document.querySelectorAll('.room-active-section').forEach(el => {
+    el.classList.remove('room-active-section');
+  });
+  roomQuickTabs.forEach(t => t.classList.remove('active'));
+  c3dNavBtns.forEach(b => b.classList.remove('active'));
+
   // Pause videos when returning to 3D map
   document.querySelectorAll('video').forEach(v => {
     try { v.pause(); } catch (e) {}
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (fromPopState !== true && window.history && typeof window.history.replaceState === 'function') {
+    try {
+      window.history.replaceState(null, '', '#mapa-3d');
+    } catch (err) {}
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
+
+const floatingBack3dBtn = document.getElementById('floatingBack3d');
+if (floatingBack3dBtn) {
+  floatingBack3dBtn.addEventListener('click', () => closeRoomBackTo3d(false));
+}
+document.addEventListener('click', e => {
+  if (e.target && e.target.closest && e.target.closest('#closeRoomTo3dBtn')) {
+    e.preventDefault();
+    closeRoomBackTo3d(false);
+  }
+});
+window.addEventListener('popstate', e => {
+  if (e.state && e.state.room && ROOM_SECTIONS_MAP[e.state.room]) {
+    open3dRoom(e.state.room, null, true);
+  } else if (document.body.classList.contains('room-open-mode')) {
+    closeRoomBackTo3d(true);
+  }
+});
 
 if (closeRoomTo3dBtn) {
   closeRoomTo3dBtn.addEventListener('click', closeRoomBackTo3d);
@@ -3413,7 +4125,7 @@ c3dNavBtns.forEach(btn => {
 c3dHotspots.forEach(spot => {
   spot.addEventListener('mouseenter', () => {
     c3dNavBtns.forEach(b => {
-      if (b.getAttribute('data-room') === spot.id) b.classList.add('active');
+      b.classList.toggle('active', b.getAttribute('data-room') === spot.id);
     });
   });
   spot.addEventListener('click', e => {
@@ -3427,10 +4139,14 @@ c3dHotspots.forEach(spot => {
 // Intercept any internal #hash link inside rooms so it switches rooms seamlessly
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
+    // 3D sidebar buttons & floating capsules already handle their own room opening
+    if (link.classList.contains('c3d-hotspot') || link.classList.contains('c3d-nav-btn')) {
+      return;
+    }
     const href = link.getAttribute('href');
     if (href === '#mapa-3d') {
       e.preventDefault();
-      closeRoomBackTo3d();
+      closeRoomBackTo3d(false);
       return;
     }
     const targetRoom = HASH_TO_ROOM[href];
@@ -3446,12 +4162,40 @@ if (yapeQrBox && lightboxModal && lightboxImg && lightboxTitle && lightboxWa) {
   yapeQrBox.addEventListener('click', () => {
     const qrImgEl = yapeQrBox.querySelector('img');
     lightboxImg.src = qrImgEl ? qrImgEl.src : 'yape.jpg';
-    lightboxTitle.textContent = '💜 Yape Oficial: Anderson Johel Pompa Castrejón (983 104 789)';
-    const msg = 'Hola Doc Anderson 🦷, acabo de realizar un pago por *Yape* y le envío mi comprobante 💜';
+    lightboxTitle.textContent = '💳 Yape / Plin Oficial: Anderson Johel Pompa Castrejón (983 104 789)';
+    const msg = 'Hola Doc Anderson 🦷, acabo de realizar un pago por *Yape / Plin* y le envío mi comprobante 💳';
     lightboxWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     lightboxModal.classList.add('active');
   });
 }
+
+// Product Filter & Zoom Lightbox for 05 · Productos Odontológicos (Neceseres VITIS)
+const prodFilterBtns = document.querySelectorAll('.prod-filter-btn');
+const prodCards = document.querySelectorAll('.prod-card');
+prodFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    prodFilterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.getAttribute('data-prod-cat');
+    prodCards.forEach(card => {
+      const match = (cat === 'all' || card.getAttribute('data-prod-cat') === cat);
+      card.classList.toggle('hidden-prod', !match);
+    });
+  });
+});
+
+document.querySelectorAll('.prod-img-box').forEach(box => {
+  box.addEventListener('click', () => {
+    if (!lightboxModal || !lightboxImg || !lightboxTitle || !lightboxWa) return;
+    const imgSrc = box.getAttribute('data-prod-img');
+    const title = box.getAttribute('data-prod-title') || 'Producto Odontológico VITIS';
+    lightboxImg.src = imgSrc;
+    lightboxTitle.textContent = title;
+    const msg = `Hola Doc.Anderson Johel Pompa 🦷, me interesa el *${title}*. ¿Me confirma disponibilidad y precio?`;
+    lightboxWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    lightboxModal.classList.add('active');
+  });
+});
 
 const copyYapeBtn = document.getElementById('copyYapeBtn');
 if (copyYapeBtn) {
