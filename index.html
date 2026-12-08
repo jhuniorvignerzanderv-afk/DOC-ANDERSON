@@ -1530,35 +1530,51 @@
     }
 
     /* ==========================================================================
-       05 · PRODUCTOS ODONTOLÓGICOS (MARCAS VITIS Y COLGATE)
+       05 · PRODUCTOS ODONTOLÓGICOS (CARPETAS CONECTADAS VITIS Y COLGATE)
        ========================================================================== */
+    #productos.section {
+      padding-top: 20px !important;
+    }
+    #productos .section-header {
+      margin-bottom: 12px !important;
+    }
+    #productos .section-header h2 {
+      margin-bottom: 6px !important;
+    }
     .prod-xmas-banner {
       background: linear-gradient(135deg, #faf7f0 0%, #ffffff 100%);
       border: 2px solid #d4c6ad;
       border-left: 6px solid #b91c1c;
       border-right: 6px solid #15803d;
-      border-radius: 18px;
-      padding: 16px 20px;
+      border-radius: 16px;
+      padding: 10px 16px;
       color: #1e293b;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin: 0 auto 22px;
-      max-width: 1120px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      gap: 10px;
+      margin: 0 auto 14px;
+      max-width: 1160px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+    .brand-folder-system {
+      max-width: 1160px;
+      margin: 0 auto;
     }
     .brand-showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      max-width: 960px;
-      margin: 0 auto 18px;
+      gap: 14px;
+      margin: 0;
+      position: relative;
+      z-index: 2;
     }
     @media (max-width: 720px) {
       .brand-showcase-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
       }
     }
     .brand-selector-card {
@@ -1566,50 +1582,77 @@
       text-align: left;
       background: linear-gradient(135deg, #ffffff 0%, #f8f4eb 100%);
       border: 2px solid #d5cab8;
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 12px 16px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .brand-selector-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
-    }
-    .brand-selector-card[data-brand-select="vitis"].active {
-      border-color: #003b8e;
-      box-shadow: 0 18px 36px rgba(0, 59, 142, 0.2), 0 0 0 3px rgba(0, 59, 142, 0.15);
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-    }
-    .brand-selector-card[data-brand-select="colgate"].active {
-      border-color: #d80010;
-      box-shadow: 0 18px 36px rgba(216, 0, 16, 0.2), 0 0 0 3px rgba(216, 0, 16, 0.15);
-      background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
-    }
-    .brand-card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .brand-selector-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);
+    }
+    .brand-selector-card[data-brand-select="vitis"].active {
+      border: 2.5px solid #003b8e;
+      border-bottom-color: #eff6ff;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      margin-bottom: -2.5px;
+      padding-bottom: 15px;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      box-shadow: 0 -6px 20px rgba(0, 59, 142, 0.12);
+    }
+    .brand-selector-card[data-brand-select="colgate"].active {
+      border: 2.5px solid #d80010;
+      border-bottom-color: #fef2f2;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      margin-bottom: -2.5px;
+      padding-bottom: 15px;
+      background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+      box-shadow: 0 -6px 20px rgba(216, 0, 16, 0.12);
+    }
+    @media (max-width: 720px) {
+      .brand-selector-card.active {
+        border-bottom-left-radius: 20px !important;
+        border-bottom-right-radius: 20px !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 12px !important;
+        border-bottom-color: inherit !important;
+      }
+      .brand-selector-card[data-brand-select="vitis"].active {
+        border-bottom-color: #003b8e !important;
+      }
+      .brand-selector-card[data-brand-select="colgate"].active {
+        border-bottom-color: #d80010 !important;
+      }
+    }
+    .brand-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
     }
     .brand-logo-wrap {
-      width: 155px;
-      height: 74px;
-      border-radius: 14px;
+      width: 124px;
+      height: 58px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1.5px solid #e2e8f0;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
     .brand-logo-wrap.vitis-logo-bg {
       background: #ffffff;
-      padding: 6px;
+      padding: 4px;
     }
     .brand-logo-wrap.vitis-logo-bg img {
       transform: scale(1.36);
@@ -1624,10 +1667,29 @@
       object-fit: contain;
       display: block;
     }
-    .brand-count-badge {
-      font-size: 0.74rem;
+    .brand-card-body h3 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
       font-weight: 800;
-      padding: 5px 11px;
+      color: #0f172a;
+    }
+    .brand-card-body p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #475569;
+      line-height: 1.3;
+    }
+    .brand-tab-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand-count-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
       background: #dbeafe;
       color: #1e40af;
@@ -1639,48 +1701,76 @@
       color: #991b1b;
       border-color: #fca5a5;
     }
-    .brand-card-body h3 {
-      margin: 0 0 4px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .brand-card-body p {
-      margin: 0 0 12px;
-      font-size: 0.83rem;
-      color: #475569;
-      line-height: 1.4;
-    }
     .brand-card-cta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      font-size: 0.8rem;
+      gap: 5px;
+      padding: 6px 13px;
+      font-size: 0.74rem;
       border-radius: 999px;
       font-weight: 800;
+      white-space: nowrap;
     }
-    .brand-active-bar {
+    /* Connected Inner Folder Panel wrapping ALL products directly inside the chosen Brand */
+    .brand-catalog-shell {
+      position: relative;
+      z-index: 1;
+      border: 2.5px solid #003b8e;
+      border-radius: 0 0 24px 24px;
+      background: linear-gradient(180deg, #eff6ff 0%, #fcfaf5 110px, #ffffff 240px);
+      padding: 18px 18px 24px;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.09);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    @media (max-width: 720px) {
+      .brand-catalog-shell {
+        border-radius: 22px;
+        padding: 14px 12px 18px;
+      }
+    }
+    .brand-catalog-shell.active-vitis {
+      border-color: #003b8e;
+      background: linear-gradient(180deg, #eff6ff 0%, #fcfaf5 110px, #ffffff 240px);
+    }
+    .brand-catalog-shell.active-colgate {
+      border-color: #d80010;
+      background: linear-gradient(180deg, #fef2f2 0%, #fcfaf5 110px, #ffffff 240px);
+    }
+    .brand-catalog-shell.active-all {
+      border-radius: 22px;
+      border-color: #d97706;
+      background: linear-gradient(180deg, #fffbeb 0%, #fcfaf5 110px, #ffffff 240px);
+    }
+    .brand-shell-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 10px;
-      margin: 0 auto 16px;
-      max-width: 960px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(15, 23, 42, 0.14);
     }
-    .brand-status-pill {
-      background: #f5f0e6;
-      border: 1.5px solid #d5cab8;
-      color: #0f172a;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+    .brand-shell-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
       font-weight: 800;
+      color: #0f172a;
+    }
+    .brand-shell-mini-logo {
+      height: 30px;
+      width: auto;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 2px 5px;
+      object-fit: contain;
     }
     .brand-all-btn {
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       padding: 7px 14px;
       border-radius: 999px;
@@ -1719,8 +1809,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 26px;
+      gap: 7px;
+      margin-bottom: 18px;
     }
     .prod-filter-btn {
       border: 1.5px solid #cbd5e1;
@@ -2059,10 +2149,6 @@
           <!-- CENTER COLUMN: GIANT ILLUSTRATED DOC.ANDERSON ON 3D HOLOGRAPHIC CHRISTMAS STAGE -->
           <div class="hub3d-center-stage">
             <a href="#citas" class="hub3d-doctor-hero" id="centerDoctor3d" title="Haz clic para Agendar tu Cita con Doc.Anderson">
-              <div class="hub3d-xmas-crown-pill">
-                <span>🎄 Especial Navideño 2026 • Sonrisas que Brillan 🌟</span>
-              </div>
-
               <div class="hub3d-avatar-wrap">
                 <div class="hub3d-back-halo" aria-hidden="true"></div>
                 <span class="hub3d-tree-left" aria-hidden="true">🎄</span>
@@ -2130,7 +2216,7 @@
             <!-- Capsule 06: Métodos de pago (Plin, Yape y Transferencias) -->
             <a href="#yape" class="c3d-hotspot hub3d-capsule cap-yape" id="room-pagos">
               <div class="cap3d-thumb">
-                <img src="yape.jpg" onerror="this.onerror=null;this.src='YAPE.jpeg';" alt="Métodos de Pago: Plin, Yape y Transferencias" />
+                <img src="YAPE.jpeg" alt="Métodos de Pago: Plin, Yape y Transferencias" />
                 <span class="cap3d-num">06</span>
               </div>
               <div class="cap3d-info">
@@ -2867,50 +2953,59 @@
       <a href="#yape" class="btn xmas-btn-red" style="padding:9px 18px; font-size:0.84rem; white-space:nowrap;">💳 Ver Métodos de Pago</a>
     </div>
 
-    <!-- Selector Interactivo de Marcas: VITIS y Colgate -->
-    <div class="brand-showcase-grid" id="brandSelectorGrid">
-      <button type="button" class="brand-selector-card active" data-brand-select="vitis" id="btnBrandVitis" aria-pressed="true">
-        <div class="brand-card-top">
-          <div class="brand-logo-wrap vitis-logo-bg">
-            <img src="VITIS.png" alt="Marca VITIS" />
+    <!-- Sistema de Carpetas Conectadas: Marcas VITIS y Colgate + Productos DENTRO de cada Marca -->
+    <div class="brand-folder-system">
+      <div class="brand-showcase-grid" id="brandSelectorGrid">
+        <button type="button" class="brand-selector-card active" data-brand-select="vitis" id="btnBrandVitis" aria-pressed="true">
+          <div class="brand-tab-left">
+            <div class="brand-logo-wrap vitis-logo-bg">
+              <img src="VITIS.png" alt="Marca VITIS" />
+            </div>
+            <div class="brand-card-body">
+              <h3>Productos VITIS®</h3>
+              <p>9 neceseres completos: Encías, Ortodoncia, Blanqueadora, Sensible, Junior, Kids, Implant y Aloe Vera.</p>
+            </div>
           </div>
-          <span class="brand-count-badge">9 Neceseres</span>
-        </div>
-        <div class="brand-card-body">
-          <h3>Productos VITIS®</h3>
-          <p>Todos los neceseres VITIS que ya tenemos: Encías, Ortodoncia, Blanqueadora, Sensible, Junior, Kids, Implant y Aloe Vera.</p>
-          <span class="brand-card-cta xmas-btn-green">🎄 Ver Productos VITIS (9) →</span>
-        </div>
-      </button>
-
-      <button type="button" class="brand-selector-card" data-brand-select="colgate" id="btnBrandColgate" aria-pressed="false">
-        <div class="brand-card-top">
-          <div class="brand-logo-wrap colgate-logo-bg">
-            <img src="COLGATE.jpeg" alt="Marca Colgate" />
+          <div class="brand-tab-right">
+            <span class="brand-count-badge" id="vitisTabBadge">✓ Abierto (9)</span>
+            <span class="brand-card-cta xmas-btn-green">🎁 Ver VITIS →</span>
           </div>
-          <span class="brand-count-badge colgate-badge">6 Productos</span>
-        </div>
-        <div class="brand-card-body">
-          <h3>Productos Colgate®</h3>
-          <p>Línea dental Colgate profesional: OrthoGard, PerioGard, Sensitive Pro-Alivio, Luminous White, Total 12 y Colgate Kids.</p>
-          <span class="brand-card-cta xmas-btn-red">🎁 Ver Productos Colgate (6) →</span>
-        </div>
-      </button>
-    </div>
+        </button>
 
-    <div class="brand-active-bar">
-      <span class="brand-status-pill" id="brandActiveStatus">📦 Mostrando: Todos los productos VITIS® (9)</span>
-      <button type="button" class="brand-all-btn" data-brand-select="all" id="btnBrandAll">✨ Ver ambas marcas (15)</button>
-    </div>
+        <button type="button" class="brand-selector-card" data-brand-select="colgate" id="btnBrandColgate" aria-pressed="false">
+          <div class="brand-tab-left">
+            <div class="brand-logo-wrap colgate-logo-bg">
+              <img src="COLGATE.jpeg" alt="Marca Colgate" />
+            </div>
+            <div class="brand-card-body">
+              <h3>Productos Colgate®</h3>
+              <p>Línea dental profesional: OrthoGard, PerioGard, Sensitive Pro-Alivio, Luminous White, Total 12 y Kids.</p>
+            </div>
+          </div>
+          <div class="brand-tab-right">
+            <span class="brand-count-badge colgate-badge" id="colgateTabBadge">6 Productos</span>
+            <span class="brand-card-cta xmas-btn-red">🔔 Ver Colgate →</span>
+          </div>
+        </button>
+      </div>
 
-    <div class="prod-filters" id="prodFilters">
-      <button type="button" class="prod-filter-btn active" data-prod-cat="all">Todos (<span class="cat-count">9</span>)</button>
-      <button type="button" class="prod-filter-btn" data-prod-cat="ortodoncia">😁 Ortodoncia (<span class="cat-count">2</span>)</button>
-      <button type="button" class="prod-filter-btn" data-prod-cat="encias">🌿 Encías e Implantes (<span class="cat-count">2</span>)</button>
-      <button type="button" class="prod-filter-btn" data-prod-cat="estetica">✨ Blanqueadora y Sensible (<span class="cat-count">2</span>)</button>
-      <button type="button" class="prod-filter-btn" data-prod-cat="ninos">🧒 Niños y Junior (<span class="cat-count">2</span>)</button>
-      <button type="button" class="prod-filter-btn" data-prod-cat="diario">💧 Uso Diario (<span class="cat-count">1</span>)</button>
-    </div>
+      <div class="brand-catalog-shell active-vitis" id="brandCatalogShell">
+        <div class="brand-shell-header">
+          <div class="brand-shell-title">
+            <img src="VITIS.png" alt="Marca activa" class="brand-shell-mini-logo" id="shellBrandImg" />
+            <span id="brandActiveStatus">📦 Catálogo dentro de VITIS® (9 neceseres listos para pedir)</span>
+          </div>
+          <button type="button" class="brand-all-btn" data-brand-select="all" id="btnBrandAll">✨ Ver ambas marcas (15)</button>
+        </div>
+
+        <div class="prod-filters" id="prodFilters">
+          <button type="button" class="prod-filter-btn active" data-prod-cat="all">Todos (<span class="cat-count">9</span>)</button>
+          <button type="button" class="prod-filter-btn" data-prod-cat="ortodoncia">😁 Ortodoncia (<span class="cat-count">2</span>)</button>
+          <button type="button" class="prod-filter-btn" data-prod-cat="encias">🌿 Encías e Implantes (<span class="cat-count">2</span>)</button>
+          <button type="button" class="prod-filter-btn" data-prod-cat="estetica">✨ Blanqueadora y Sensible (<span class="cat-count">2</span>)</button>
+          <button type="button" class="prod-filter-btn" data-prod-cat="ninos">🧒 Niños y Junior (<span class="cat-count">2</span>)</button>
+          <button type="button" class="prod-filter-btn" data-prod-cat="diario">💧 Uso Diario (<span class="cat-count">1</span>)</button>
+        </div>
 
     <div class="prod-grid" id="prodGrid">
       <!-- 1. Neceser Encías -->
@@ -3296,6 +3391,8 @@
           </a>
         </div>
       </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3467,7 +3564,7 @@
     <div class="yape-card" style="max-width:860px; margin:0 auto;">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:26px; align-items:center;">
         <div class="yape-qr-wrapper" id="yapeQrBox" title="Toca para ampliar el QR de Yape / Plin" style="margin:0 auto;">
-          <img src="yape.jpg" onerror="this.onerror=null;this.src='YAPE.jpeg';" alt="Código QR Oficial Yape / Plin - Anderson Johel Pompa Castrejón" />
+          <img src="YAPE.jpeg" alt="Código QR Oficial Yape / Plin - Anderson Johel Pompa Castrejón" />
           <div style="margin-top:8px; font-size:0.8rem; font-weight:800; color:#742284;">
             🔍 Toca el QR para ampliar (Compatible con Yape y Plin)
           </div>
@@ -4605,7 +4702,7 @@ const yapeQrBox = document.getElementById('yapeQrBox');
 if (yapeQrBox && lightboxModal && lightboxImg && lightboxTitle && lightboxWa) {
   yapeQrBox.addEventListener('click', () => {
     const qrImgEl = yapeQrBox.querySelector('img');
-    lightboxImg.src = qrImgEl ? qrImgEl.src : 'yape.jpg';
+    lightboxImg.src = qrImgEl ? qrImgEl.src : 'YAPE.jpeg';
     lightboxTitle.textContent = '💳 Yape / Plin Oficial: Anderson Johel Pompa Castrejón (983 104 789)';
     const msg = 'Hola Doc Anderson 🦷, acabo de realizar un pago por *Yape / Plin* y le envío mi comprobante 💳';
     lightboxWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -4613,17 +4710,20 @@ if (yapeQrBox && lightboxModal && lightboxImg && lightboxTitle && lightboxWa) {
   });
 }
 
-// Product Brand Selector (VITIS & Colgate) + Category Filter & Zoom Lightbox for 05 · Productos
+// Product Brand Folder Selector (VITIS & Colgate) + Category Filter & Zoom Lightbox for 05 · Productos
 const prodBrandControls = document.querySelectorAll('[data-brand-select]');
 const prodFilterBtns = document.querySelectorAll('.prod-filter-btn');
 const prodCards = document.querySelectorAll('.prod-card');
 const brandActiveStatus = document.getElementById('brandActiveStatus');
+const brandCatalogShell = document.getElementById('brandCatalogShell');
+const shellBrandImg = document.getElementById('shellBrandImg');
+const vitisTabBadge = document.getElementById('vitisTabBadge');
+const colgateTabBadge = document.getElementById('colgateTabBadge');
 
 let activeProdBrand = 'vitis';
 let activeProdCat = 'all';
 
 function applyProductFilters() {
-  // Recount categories within the selected brand
   const catCounts = { all: 0, ortodoncia: 0, encias: 0, estetica: 0, ninos: 0, diario: 0 };
   prodCards.forEach(card => {
     const cBrand = card.getAttribute('data-prod-brand') || 'vitis';
@@ -4655,13 +4755,47 @@ function applyProductFilters() {
     ctrl.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   });
 
+  if (brandCatalogShell) {
+    brandCatalogShell.classList.remove('active-vitis', 'active-colgate', 'active-all');
+    brandCatalogShell.classList.add(
+      activeProdBrand === 'colgate'
+        ? 'active-colgate'
+        : activeProdBrand === 'all'
+          ? 'active-all'
+          : 'active-vitis'
+    );
+  }
+
+  if (shellBrandImg) {
+    if (activeProdBrand === 'colgate') {
+      shellBrandImg.style.display = '';
+      shellBrandImg.src = 'COLGATE.jpeg';
+      shellBrandImg.alt = 'Marca Colgate activa';
+      shellBrandImg.style.background = '#e1000f';
+    } else if (activeProdBrand === 'vitis') {
+      shellBrandImg.style.display = '';
+      shellBrandImg.src = 'VITIS.png';
+      shellBrandImg.alt = 'Marca VITIS activa';
+      shellBrandImg.style.background = '#ffffff';
+    } else {
+      shellBrandImg.style.display = 'none';
+    }
+  }
+
+  if (vitisTabBadge) {
+    vitisTabBadge.textContent = activeProdBrand === 'vitis' ? '✓ Abierto (9)' : '9 Neceseres';
+  }
+  if (colgateTabBadge) {
+    colgateTabBadge.textContent = activeProdBrand === 'colgate' ? '✓ Abierto (6)' : '6 Productos';
+  }
+
   if (brandActiveStatus) {
     if (activeProdBrand === 'vitis') {
-      brandActiveStatus.textContent = `📦 Mostrando: Todos los productos VITIS® (${catCounts.all} neceseres)`;
+      brandActiveStatus.textContent = `📦 Catálogo dentro de VITIS® (${catCounts.all} neceseres listos para pedir)`;
     } else if (activeProdBrand === 'colgate') {
-      brandActiveStatus.textContent = `🔴 Mostrando: Todos los productos Colgate® (${catCounts.all} productos)`;
+      brandActiveStatus.textContent = `🔴 Catálogo dentro de Colgate® (${catCounts.all} productos listos para pedir)`;
     } else {
-      brandActiveStatus.textContent = `✨ Mostrando: VITIS® + Colgate® (${catCounts.all} productos)`;
+      brandActiveStatus.textContent = `✨ Mostrando VITIS® + Colgate® (${catCounts.all} productos disponibles)`;
     }
   }
 }
