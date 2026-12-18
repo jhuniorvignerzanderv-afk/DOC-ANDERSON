@@ -2018,6 +2018,587 @@
       font-weight: 800;
       color: #ffffff;
     }
+
+    /* ==========================================================================
+       SISTEMA DE CALENDARIO DE CITAS (45 MIN), HORARIOS OCUPADOS Y EXCEL DOCTOR
+       ========================================================================== */
+    #citas.section {
+      padding-top: 22px !important;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .booking-grid.cal-booking-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      padding: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaf5 100%);
+      border: 1.5px solid #dfd6c7;
+      align-items: start;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .booking-grid.cal-booking-grid > div,
+    .booking-grid.cal-booking-grid .form-group,
+    .booking-grid.cal-booking-grid .form-control,
+    .booking-grid.cal-booking-grid .wa-preview-panel {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .booking-grid.cal-booking-grid .form-control {
+      width: 100%;
+      text-overflow: ellipsis;
+    }
+    .cal-panel-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .cal-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .cal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cal-month-label {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: capitalize;
+    }
+    .cal-nav-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .cal-nav-btn:hover:not(:disabled) {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .cal-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #64748b;
+      padding: 4px 0;
+    }
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .cal-day-cell {
+      min-height: 46px;
+      min-width: 0;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 3px 1px;
+      overflow: hidden;
+      transition: all 0.18s ease;
+    }
+    .cal-day-cell:hover:not(:disabled) {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+    .cal-day-cell .cal-dnum {
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .cal-day-cell .cal-dmeta {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #0f766e;
+      line-height: 1.1;
+    }
+    .cal-day-cell.is-empty {
+      border-color: transparent;
+      background: transparent;
+      cursor: default;
+    }
+    .cal-day-cell.is-past,
+    .cal-day-cell.is-closed {
+      background: #f8fafc;
+      border-color: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .cal-day-cell.is-closed .cal-dmeta {
+      color: #94a3b8;
+    }
+    .cal-day-cell.is-full {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .cal-day-cell.is-full .cal-dmeta {
+      color: #dc2626;
+    }
+    .cal-day-cell.is-today:not(.is-selected) {
+      border-color: #0284c7;
+      box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.25);
+    }
+    .cal-day-cell.is-selected {
+      background: linear-gradient(135deg, #0284c7 0%, #0f766e 100%) !important;
+      border-color: #0369a1 !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.26);
+    }
+    .cal-day-cell.is-selected .cal-dmeta {
+      color: #dcfce7 !important;
+    }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .cal-dot.dot-free { background: #10b981; }
+    .cal-dot.dot-busy { background: #ef4444; }
+    .cal-dot.dot-sel { background: #0284c7; }
+
+    .slots-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .slots-summary-date {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .slots-count-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .slot-group-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #475569;
+      margin: 10px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+    }
+    .slot-btn {
+      font-family: inherit;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.18s ease;
+    }
+    .slot-btn:hover:not(:disabled) {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+    .slot-time-main {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .slot-status-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .slot-btn.is-selected {
+      background: linear-gradient(135deg, #0284c7 0%, #0f766e 100%);
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 8px 16px rgba(2, 132, 199, 0.26);
+    }
+    .slot-btn.is-selected .slot-status-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .slot-btn.is-occupied {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      cursor: not-allowed;
+    }
+    .slot-btn.is-occupied .slot-time-main {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+    .slot-btn.is-occupied .slot-status-pill {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .slot-btn.is-past {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .slot-btn.is-past .slot-status-pill {
+      background: #e2e8f0;
+      color: #64748b;
+    }
+
+    .selected-slot-banner {
+      background: linear-gradient(135deg, #ecfeff 0%, #f0fdf4 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .selected-slot-banner.needs-slot {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .booking-feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .booking-feedback-box.is-success {
+      display: block;
+      background: #ecfdf5;
+      border: 1.5px solid #34d399;
+      color: #065f46;
+    }
+    .booking-feedback-box.is-error {
+      display: block;
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+    }
+
+    /* Doctor Admin Panel & Excel Export */
+    .doctor-admin-wrap {
+      max-width: 1160px;
+      margin: 26px auto 0;
+    }
+    .doctor-admin-toggle-row {
+      display: flex;
+      justify-content: center;
+    }
+    .btn-doctor-toggle {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: all 0.2s ease;
+    }
+    .btn-doctor-toggle:hover {
+      border-color: #0f172a;
+      color: #0f172a;
+    }
+    .doctor-admin-box {
+      display: none;
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+    .doctor-admin-box.is-open {
+      display: block;
+    }
+    .doctor-pin-gate {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .doctor-pin-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .doctor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .doctor-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .doctor-kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .doctor-kpi-card strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .doctor-kpi-card span {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .doctor-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-excel-export {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #15803d 0%, #047857 100%);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+    }
+    .btn-excel-export:hover {
+      filter: brightness(1.06);
+    }
+    .btn-admin-sec {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .btn-admin-sec:hover {
+      background: #f1f5f9;
+    }
+    .doctor-manual-block-bar,
+    .doctor-cloud-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .doctor-table-scroll {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+    }
+    .doctor-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 720px;
+    }
+    .doctor-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .doctor-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+    .doctor-status-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .doctor-status-tag.st-conf { background: #dcfce7; color: #166534; }
+    .doctor-status-tag.st-blk { background: #fee2e2; color: #991b1b; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .sync-pill.is-local { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .sync-pill.is-cloud { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+    @media (max-width: 960px) {
+      #citas.section {
+        padding: 14px 10px 84px !important;
+      }
+      .booking-grid.cal-booking-grid {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 16px;
+        border-radius: 18px;
+      }
+      .cal-panel-card {
+        padding: 12px 10px;
+        border-radius: 16px;
+      }
+      .cal-weekdays,
+      .cal-days-grid {
+        gap: 3px;
+      }
+      .cal-day-cell {
+        min-height: 40px;
+        border-radius: 9px;
+        padding: 2px 1px;
+      }
+      .cal-day-cell .cal-dnum {
+        font-size: 0.78rem;
+      }
+      .cal-day-cell .cal-dmeta {
+        font-size: 0.54rem;
+      }
+      .slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .slot-btn {
+        padding: 9px 6px;
+      }
+      .slot-time-main {
+        font-size: 0.78rem;
+      }
+      .doctor-admin-wrap {
+        max-width: 100%;
+        overflow: hidden;
+      }
+      .doctor-admin-box {
+        padding: 14px 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3423,38 +4004,101 @@
     </div>
   </section>
 
-  <!-- PASO 1: Interactive WhatsApp Appointment Generator -->
+  <!-- PASO 1: Calendario Interactivo de Citas Clínicas (Turnos de 45 minutos) -->
   <section class="section" id="citas">
     <div class="section-header">
-      <span class="section-tag">Paso 1 • Reserva Primero tu Cita</span>
-      <h2>Agenda tu Cita en 30 Segundos 📅</h2>
-      <p>Primero elige tu tratamiento y turno para confirmar tu horario por WhatsApp con el Dr. Anderson Johel.</p>
+      <span class="section-tag">Paso 1 • Agenda Clínica Online • Turnos de 45 min</span>
+      <h2>Calendario de Reserva de Citas 📅</h2>
+      <p>Elige la fecha, selecciona una hora disponible (turnos cada <strong>45 minutos</strong>) y confirma tu atención odontológica. Los horarios ya reservados aparecen marcados como <strong>Ocupados</strong>.</p>
     </div>
 
-    <div class="booking-grid">
-      <form class="booking-form" id="bookingForm" onsubmit="return false;">
-        <h3>Datos de tu Reserva 🦷</h3>
-        <p>Atención directa al WhatsApp <strong>+51 983 104 789</strong>.</p>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="patientName">Tu Nombre *</label>
-            <input type="text" id="patientName" class="form-control" placeholder="Ej. María Gómez" required />
+    <div class="booking-grid cal-booking-grid">
+      <!-- COLUMNA IZQUIERDA: CALENDARIO MENSUAL + HORARIOS CADA 45 MIN -->
+      <div>
+        <div class="cal-panel-card">
+          <div class="cal-step-badge">1A · Elige la fecha de tu cita</div>
+          <div class="cal-header-row">
+            <span class="cal-month-label" id="calMonthLabel">Diciembre 2026</span>
+            <div class="cal-nav-btns">
+              <button type="button" class="cal-nav-btn" id="calPrevMonthBtn" aria-label="Mes anterior">‹</button>
+              <button type="button" class="cal-nav-btn" id="calNextMonthBtn" aria-label="Mes siguiente">›</button>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="patientWho">¿Para quién es la cita?</label>
-            <select id="patientWho" class="form-control">
-              <option value="Para mí (Adulto/Joven)">Para mí (Adulto / Joven)</option>
-              <option value="Para mi hijo/a (Odontopediatría)">Para mi hijo/a (Niño/a)</option>
-              <option value="Para un familiar">Para un familiar</option>
-            </select>
+          <div class="cal-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div class="cal-days-grid" id="calDaysGrid"></div>
+
+          <div class="cal-legend">
+            <span class="cal-legend-item"><i class="cal-dot dot-free"></i> Disponible</span>
+            <span class="cal-legend-item"><i class="cal-dot dot-sel"></i> Seleccionado</span>
+            <span class="cal-legend-item"><i class="cal-dot dot-busy"></i> Sin cupos / Cerrado</span>
           </div>
         </div>
 
-        <div class="form-row">
+        <div class="cal-panel-card" style="margin-bottom:0;">
+          <div class="cal-step-badge">1B · Horarios disponibles (lapso de 45 min)</div>
+          <div class="slots-summary-bar">
+            <span class="slots-summary-date" id="selectedDatePretty">Selecciona una fecha</span>
+            <span class="slots-count-chip" id="slotsCountChip">0 disponibles</span>
+          </div>
+
+          <div class="slot-group-label">
+            <span>☀️ Turno Mañana</span>
+            <span>09:00 AM – 12:45 PM</span>
+          </div>
+          <div class="slots-grid" id="morningSlotsGrid"></div>
+
+          <div class="slot-group-label" style="margin-top:16px;">
+            <span>🌤️ Turno Tarde / Noche</span>
+            <span>03:00 PM – 08:15 PM</span>
+          </div>
+          <div class="slots-grid" id="afternoonSlotsGrid"></div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: DATOS CLÍNICOS DEL PACIENTE + CONFIRMACIÓN + WHATSAPP -->
+      <div>
+        <form class="booking-form" id="bookingForm" onsubmit="return false;">
+          <h3>Datos de tu Cita Clínica 🦷</h3>
+          <p>Atención odontológica directa con <strong>Doc. Anderson Johel</strong> (+51 983 104 789).</p>
+
+          <div class="selected-slot-banner" id="selectedSlotBanner">
+            <strong>📅 Fecha: <span id="summaryDateVal">—</span></strong>
+            <span>⏰ Horario (45 min): <strong id="summaryTimeVal">Elige una hora disponible</strong></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientName">Nombre y Apellido *</label>
+              <input type="text" id="patientName" class="form-control" placeholder="Ej. María Gómez Pérez" required />
+            </div>
+
+            <div class="form-group">
+              <label for="patientPhone">Celular / WhatsApp *</label>
+              <input type="tel" id="patientPhone" class="form-control" placeholder="Ej. 983 104 789" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientDni">DNI o Edad (Opcional)</label>
+              <input type="text" id="patientDni" class="form-control" placeholder="Ej. 74125896 o 28 años" />
+            </div>
+
+            <div class="form-group">
+              <label for="patientWho">¿Para quién es la cita?</label>
+              <select id="patientWho" class="form-control">
+                <option value="Para mí (Adulto/Joven)">Para mí (Adulto / Joven)</option>
+                <option value="Para mi hijo/a (Odontopediatría)">Para mi hijo/a (Niño/a)</option>
+                <option value="Para un familiar">Para un familiar</option>
+              </select>
+            </div>
+          </div>
+
           <div class="form-group">
-            <label for="patientService">Tratamiento de Interés</label>
+            <label for="patientService">Atención / Servicio Clínico *</label>
             <select id="patientService" class="form-control">
               <optgroup label="1. Ortodoncia">
                 <option value="Instalación de brackets metálicos" selected>😁 Instalación de brackets metálicos</option>
@@ -3513,62 +4157,39 @@
           </div>
 
           <div class="form-group">
-            <label for="patientDay">Día Preferido</label>
-            <select id="patientDay" class="form-control">
-              <option value="Lo antes posible (Hoy / Mañana)">⚡ Lo antes posible (Hoy / Mañana)</option>
-              <option value="Lunes a Viernes">📅 Entre Lunes y Viernes</option>
-              <option value="Fin de Semana (Sábado)">🌟 Fin de Semana (Sábado)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Turno de Preferencia</label>
-          <div class="shift-pills" id="shiftPills">
-            <button type="button" class="shift-pill active" data-shift="Mañana (9am - 1pm)">☀️ Mañana</button>
-            <button type="button" class="shift-pill" data-shift="Tarde (3pm - 6pm)">🌤️ Tarde</button>
-            <button type="button" class="shift-pill" data-shift="Noche (6pm - 8pm)">🌙 Noche</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="patientNotes">Consulta adicional (Opcional)</label>
-          <input type="text" id="patientNotes" class="form-control" placeholder="Ej. Quisiera saber costos o tengo dolor..." />
-        </div>
-
-        <button type="button" id="sendWaBookingBtn" class="btn btn-whatsapp" style="width:100%; padding:16px; font-size:1.05rem;">
-          <span>📲 Enviar Reserva de Cita por WhatsApp</span>
-        </button>
-      </form>
-
-      <!-- Live WhatsApp Message Preview -->
-      <div class="wa-preview-panel">
-        <div class="wa-header">
-          <img src="foto5.jpg" alt="Dr. Anderson Johel" />
-          <div class="wa-header-info">
-            <strong>Doc Anderson 🦷</strong>
-            <span>En línea • WhatsApp (+51 983 104 789)</span>
-          </div>
-        </div>
-
-        <div class="wa-chat-body">
-          <div class="wa-bubble-in">
-            ¡Hola! 👋 Soy <strong>Doc Anderson</strong>. Primero agenda tu cita aquí y, una vez confirmado tu horario o tratamiento, puedes usar <strong>Yape</strong> más abajo.
+            <label for="patientNotes">Motivo o molestia adicional (Opcional)</label>
+            <input type="text" id="patientNotes" class="form-control" placeholder="Ej. Curar una muela, tengo sensibilidad o consulta..." />
           </div>
 
-          <div class="wa-bubble-out" id="waLivePreview">Hola Doc Anderson 🦷, quiero agendar una cita:
+          <button type="button" id="sendWaBookingBtn" class="btn btn-whatsapp" style="width:100%; padding:16px; font-size:1.02rem;">
+            <span>✅ Confirmar Reserva (45 min) y Abrir WhatsApp</span>
+          </button>
+
+          <div id="bookingFeedbackBox" class="booking-feedback-box" aria-live="polite"></div>
+        </form>
+
+        <!-- Vista previa compacta de confirmación WhatsApp -->
+        <div class="wa-preview-panel" style="margin-top:16px;">
+          <div class="wa-header">
+            <img src="foto5.jpg" alt="Dr. Anderson Johel" />
+            <div class="wa-header-info">
+              <strong>Doc Anderson 🦷</strong>
+              <span>Confirmación automática • WhatsApp (+51 983 104 789)</span>
+            </div>
+          </div>
+
+          <div class="wa-chat-body" style="padding:14px;">
+            <div class="wa-bubble-out" id="waLivePreview">Hola Doc Anderson 🦷, reservé una cita en la web:
 
 👤 *Nombre:* Paciente
-🎯 *Paciente:* Para mí (Adulto/Joven)
-✨ *Tratamiento:* Instalación de brackets metálicos
-📅 *Día:* Lo antes posible (Hoy / Mañana)
-⏰ *Turno:* Mañana (9am - 1pm)
+📱 *Celular:* —
+📅 *Fecha:* —
+⏰ *Horario:* Elige una hora disponible (45 min)</div>
+          </div>
 
-¿Me confirma horarios disponibles por favor?</div>
-        </div>
-
-        <div class="wa-footer-note">
-          🔒 Vista previa automática de tu mensaje de WhatsApp.
+          <div class="wa-footer-note">
+            🔒 Tu turno de 45 min quedará bloqueado al confirmar para evitar cruces de horario.
+          </div>
         </div>
       </div>
     </div>
@@ -3577,6 +4198,107 @@
       <a href="#yape" class="btn btn-yape" style="padding:14px 28px; font-size:1rem;">
         <span>💳 Paso 2: ¿Ya agendaste tu cita? Mira nuestros Métodos de Pago (Yape, Plin y Transferencias) →</span>
       </a>
+    </div>
+
+    <!-- PANEL EXCLUSIVO DEL DOCTOR: GESTION DE CITAS, BLOQUEO MANUAL Y DESCARGA EXCEL -->
+    <div class="doctor-admin-wrap" id="doctorAdminWrap">
+      <div class="doctor-admin-toggle-row">
+        <button type="button" class="btn-doctor-toggle" id="toggleDoctorAdminBtn">
+          <span>🔐 Acceso Doctor • Ver Citas y Descargar Excel</span>
+        </button>
+      </div>
+
+      <div class="doctor-admin-box" id="doctorAdminBox">
+        <div class="doctor-pin-gate" id="doctorPinGate">
+          <div>
+            <strong style="color:#0f172a; font-size:0.95rem; display:block;">🔐 Panel Administrativo de Doc. Anderson</strong>
+            <span style="color:#64748b; font-size:0.8rem;">Ingresa tu clave de doctor para ver la lista de clientes, bloquear horarios o descargar Excel.</span>
+          </div>
+          <div class="doctor-pin-form">
+            <input type="password" id="doctorPinInput" class="form-control" style="width:150px; padding:9px 12px;" placeholder="Clave (ej. 2026)" />
+            <button type="button" id="unlockDoctorBtn" class="btn-excel-export" style="background:#0f172a;">Desbloquear</button>
+          </div>
+        </div>
+
+        <div id="doctorAdminContent" style="display:none;">
+          <div class="doctor-toolbar">
+            <div>
+              <strong style="color:#0f172a; font-size:1.05rem;">📊 Control de Citas Clínicas y Exportación Excel</strong>
+              <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <span class="sync-pill is-local" id="syncModeBadge">🟡 Modo local (este dispositivo)</span>
+                <button type="button" class="btn-admin-sec" id="syncNowBtn" style="padding:4px 10px; font-size:0.74rem;">🔄 Actualizar</button>
+                <button type="button" class="btn-admin-sec" id="toggleCloudSetupBtn" style="padding:4px 10px; font-size:0.74rem;">⚙️ Conectar Nube Multi-Celular</button>
+              </div>
+            </div>
+            <div class="doctor-actions-row">
+              <button type="button" class="btn-excel-export" id="exportExcelBtn">📥 Descargar Excel (.xls)</button>
+              <button type="button" class="btn-admin-sec" id="exportCsvBtn">📄 Descargar CSV</button>
+            </div>
+          </div>
+
+          <div class="doctor-cloud-box" id="doctorCloudBox" style="display:none;">
+            <strong style="display:block; font-size:0.88rem; color:#0f172a; margin-bottom:4px;">☁️ Sincronización Multi-Celular Gratis (Google Sheets + Apps Script)</strong>
+            <p style="font-size:0.78rem; color:#475569; margin-bottom:10px; line-height:1.45;">
+              Para que <strong>todos tus pacientes desde distintos celulares</strong> vean al instante qué horas están ocupadas y sus reservas lleguen directo a tu computadora, crea tu Web App con <code>google_apps_script_citas.gs</code> y pega su enlace <code>/exec</code> aquí (o pídele al asistente que lo deje fijo en la web):
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <input type="url" id="cloudSyncUrlInput" class="form-control" style="flex:1; min-width:240px; padding:9px 12px; font-size:0.82rem;" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button type="button" id="saveCloudUrlBtn" class="btn-excel-export">Guardar y Conectar</button>
+            </div>
+          </div>
+
+          <div class="doctor-kpis">
+            <div class="doctor-kpi-card">
+              <strong id="kpiTotalCitas">0</strong>
+              <span>Citas de Clientes</span>
+            </div>
+            <div class="doctor-kpi-card">
+              <strong id="kpiTodayCitas">0</strong>
+              <span>Reservas para Hoy</span>
+            </div>
+            <div class="doctor-kpi-card">
+              <strong id="kpiManualBlocks">0</strong>
+              <span>Horas Bloqueadas</span>
+            </div>
+          </div>
+
+          <div class="doctor-manual-block-bar">
+            <div style="font-size:0.82rem; font-weight:800; color:#0f172a; margin-bottom:8px;">🔒 Bloquear un horario manualmente (si el paciente reservó por llamada o directo)</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <input type="date" id="adminBlockDate" class="form-control" style="padding:8px 10px; font-size:0.82rem;" />
+              <select id="adminBlockTime" class="form-control" style="padding:8px 10px; font-size:0.82rem;"></select>
+              <input type="text" id="adminBlockNote" class="form-control" style="flex:1; min-width:160px; padding:8px 10px; font-size:0.82rem;" placeholder="Motivo (ej. Reservado por WhatsApp)" />
+              <button type="button" id="adminBlockSlotBtn" class="btn-admin-sec" style="background:#0f172a; color:#ffffff; border-color:#0f172a;">🔒 Marcar Ocupado</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <input type="text" id="adminSearchText" class="form-control" style="flex:1; min-width:200px; padding:8px 12px; font-size:0.82rem;" placeholder="🔍 Buscar cliente por nombre, celular o servicio..." />
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="date" id="adminFilterDate" class="form-control" style="padding:8px 10px; font-size:0.82rem;" />
+              <button type="button" id="adminClearFilterBtn" class="btn-admin-sec">Ver Todas</button>
+            </div>
+          </div>
+
+          <div class="doctor-table-scroll">
+            <table class="doctor-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Horario (45m)</th>
+                  <th>Paciente</th>
+                  <th>Celular / WA</th>
+                  <th>DNI / Edad</th>
+                  <th>Servicio Clínico</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="doctorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -4721,6 +5443,17 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
+// Open matching room immediately when landing directly with #citas / #room-citas etc.
+const initialHash = window.location.hash;
+if (initialHash) {
+  const initialRoomKey = ROOM_SECTIONS_MAP[initialHash.slice(1)]
+    ? initialHash.slice(1)
+    : HASH_TO_ROOM[initialHash];
+  if (initialRoomKey) {
+    open3dRoom(initialRoomKey, HASH_TO_ROOM[initialHash] ? initialHash : null, true);
+  }
+}
+
 const yapeQrBox = document.getElementById('yapeQrBox');
 if (yapeQrBox && lightboxModal && lightboxImg && lightboxTitle && lightboxWa) {
   yapeQrBox.addEventListener('click', () => {
@@ -4902,52 +5635,628 @@ if (copyYapeBtn) {
   });
 }
 
-// 7. Interactive WhatsApp Appointment Generator
+// 7. Calendario de Citas Clínicas (45 min), Horarios Ocupados, Sync Nube y Exportación Excel
+const BOOKING_SYNC_URL = '';
+const BOOKING_STORAGE_KEY = 'doc_anderson_citas_v2';
+const BOOKING_CLOUD_URL_KEY = 'doc_anderson_sync_url_v1';
+const BOOKING_ADMIN_PIN = '2026';
+const APPOINTMENT_DURATION_MIN = 45;
+const MORNING_SLOTS = ['09:00', '09:45', '10:30', '11:15', '12:00'];
+const AFTERNOON_SLOTS = ['15:00', '15:45', '16:30', '17:15', '18:00', '18:45', '19:30'];
+const ALL_CLINIC_SLOTS = MORNING_SLOTS.concat(AFTERNOON_SLOTS);
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DAYS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
 const patientNameInput = document.getElementById('patientName');
+const patientPhoneInput = document.getElementById('patientPhone');
+const patientDniInput = document.getElementById('patientDni');
 const patientWhoSelect = document.getElementById('patientWho');
 const patientServiceSelect = document.getElementById('patientService');
-const patientDaySelect = document.getElementById('patientDay');
 const patientNotesInput = document.getElementById('patientNotes');
-const shiftPills = document.querySelectorAll('.shift-pill');
 const waLivePreview = document.getElementById('waLivePreview');
 const sendWaBookingBtn = document.getElementById('sendWaBookingBtn');
+const bookingFeedbackBox = document.getElementById('bookingFeedbackBox');
 
-let selectedShift = 'Mañana (9am - 1pm)';
+const calMonthLabel = document.getElementById('calMonthLabel');
+const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+const calDaysGrid = document.getElementById('calDaysGrid');
+const selectedDatePretty = document.getElementById('selectedDatePretty');
+const slotsCountChip = document.getElementById('slotsCountChip');
+const morningSlotsGrid = document.getElementById('morningSlotsGrid');
+const afternoonSlotsGrid = document.getElementById('afternoonSlotsGrid');
+const selectedSlotBanner = document.getElementById('selectedSlotBanner');
+const summaryDateVal = document.getElementById('summaryDateVal');
+const summaryTimeVal = document.getElementById('summaryTimeVal');
+
+const toggleDoctorAdminBtn = document.getElementById('toggleDoctorAdminBtn');
+const doctorAdminBox = document.getElementById('doctorAdminBox');
+const doctorPinGate = document.getElementById('doctorPinGate');
+const doctorPinInput = document.getElementById('doctorPinInput');
+const unlockDoctorBtn = document.getElementById('unlockDoctorBtn');
+const doctorAdminContent = document.getElementById('doctorAdminContent');
+const syncModeBadge = document.getElementById('syncModeBadge');
+const syncNowBtn = document.getElementById('syncNowBtn');
+const toggleCloudSetupBtn = document.getElementById('toggleCloudSetupBtn');
+const doctorCloudBox = document.getElementById('doctorCloudBox');
+const cloudSyncUrlInput = document.getElementById('cloudSyncUrlInput');
+const saveCloudUrlBtn = document.getElementById('saveCloudUrlBtn');
+const exportExcelBtn = document.getElementById('exportExcelBtn');
+const exportCsvBtn = document.getElementById('exportCsvBtn');
+const adminBlockDateInput = document.getElementById('adminBlockDate');
+const adminBlockTimeSelect = document.getElementById('adminBlockTime');
+const adminBlockNoteInput = document.getElementById('adminBlockNote');
+const adminBlockSlotBtn = document.getElementById('adminBlockSlotBtn');
+const adminSearchTextInput = document.getElementById('adminSearchText');
+const adminFilterDateInput = document.getElementById('adminFilterDate');
+const adminClearFilterBtn = document.getElementById('adminClearFilterBtn');
+const doctorTableBody = document.getElementById('doctorTableBody');
+const kpiTotalCitas = document.getElementById('kpiTotalCitas');
+const kpiTodayCitas = document.getElementById('kpiTodayCitas');
+const kpiManualBlocks = document.getElementById('kpiManualBlocks');
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function toIsoDate(d) {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+function parseIsoDate(iso) {
+  const parts = String(iso || '').split('-').map(Number);
+  return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+}
+
+function addMinutesToHHMM(hhmm, mins) {
+  const parts = hhmm.split(':').map(Number);
+  const total = parts[0] * 60 + parts[1] + mins;
+  const h = Math.floor(total / 60) % 24;
+  const m = total % 60;
+  return `${pad2(h)}:${pad2(m)}`;
+}
+
+function formatSlotRange(startHHMM) {
+  return `${startHHMM} – ${addMinutesToHHMM(startHHMM, APPOINTMENT_DURATION_MIN)}`;
+}
+
+function formatPrettyDate(iso) {
+  if (!iso) return '—';
+  const d = parseIsoDate(iso);
+  const dayName = DAYS_ES[d.getDay()];
+  const monthName = MONTHS_ES[d.getMonth()];
+  return `${dayName.charAt(0).toUpperCase() + dayName.slice(1)} ${d.getDate()} de ${monthName} ${d.getFullYear()}`;
+}
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeXml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function getActiveSyncUrl() {
+  if (BOOKING_SYNC_URL && BOOKING_SYNC_URL.trim()) return BOOKING_SYNC_URL.trim();
+  try {
+    return (localStorage.getItem(BOOKING_CLOUD_URL_KEY) || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+function loadLocalBookings() {
+  try {
+    const raw = localStorage.getItem(BOOKING_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalBookings(list) {
+  try {
+    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+let bookingState = {
+  viewYear: new Date().getFullYear(),
+  viewMonth: new Date().getMonth(),
+  selectedDateIso: '',
+  selectedTime: '',
+  localAppointments: loadLocalBookings(),
+  remoteSlots: [],
+  remoteAdminRows: null,
+  doctorUnlocked: false,
+  enteredPin: '',
+  isSubmitting: false
+};
+
+function isSlotPastOnDate(isoDate, startHHMM) {
+  const now = new Date();
+  const todayIso = toIsoDate(now);
+  if (isoDate < todayIso) return true;
+  if (isoDate > todayIso) return false;
+  const parts = startHHMM.split(':').map(Number);
+  const slotMins = parts[0] * 60 + parts[1];
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  return slotMins <= nowMins;
+}
+
+function getOccupiedSlotMap() {
+  const map = new Map();
+  bookingState.localAppointments.forEach(item => {
+    if (item && item.estado !== 'Cancelada' && item.fecha && item.horaInicio) {
+      map.set(`${item.fecha}|${item.horaInicio}`, item);
+    }
+  });
+  bookingState.remoteSlots.forEach(item => {
+    if (item && item.estado !== 'Cancelada' && item.fecha && item.horaInicio) {
+      map.set(`${item.fecha}|${item.horaInicio}`, item);
+    }
+  });
+  return map;
+}
+
+function countAvailableSlotsForDate(isoDate, occupiedMap) {
+  const d = parseIsoDate(isoDate);
+  const todayIso = toIsoDate(new Date());
+  if (isoDate < todayIso || d.getDay() === 0) return 0;
+  let free = 0;
+  ALL_CLINIC_SLOTS.forEach(t => {
+    if (!occupiedMap.has(`${isoDate}|${t}`) && !isSlotPastOnDate(isoDate, t)) {
+      free++;
+    }
+  });
+  return free;
+}
+
+function findInitialOpenDate() {
+  const occupiedMap = getOccupiedSlotMap();
+  const base = new Date();
+  for (let offset = 0; offset < 60; offset++) {
+    const candidate = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
+    const iso = toIsoDate(candidate);
+    if (candidate.getDay() !== 0 && countAvailableSlotsForDate(iso, occupiedMap) > 0) {
+      return iso;
+    }
+  }
+  const fallback = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  if (fallback.getDay() === 0) fallback.setDate(fallback.getDate() + 1);
+  return toIsoDate(fallback);
+}
+
+function setBookingFeedback(type, htmlContent) {
+  if (!bookingFeedbackBox) return;
+  bookingFeedbackBox.className = 'booking-feedback-box';
+  if (!type) {
+    bookingFeedbackBox.innerHTML = '';
+    return;
+  }
+  bookingFeedbackBox.classList.add(type === 'success' ? 'is-success' : 'is-error');
+  bookingFeedbackBox.innerHTML = htmlContent;
+}
 
 function buildBookingMessage() {
   const name = (patientNameInput?.value || '').trim() || 'Paciente';
+  const phone = (patientPhoneInput?.value || '').trim() || '—';
+  const dni = (patientDniInput?.value || '').trim();
   const who = patientWhoSelect?.value || 'Para mí';
   const service = patientServiceSelect?.value || 'Evaluación General';
-  const day = patientDaySelect?.value || 'Lo antes posible';
   const notes = (patientNotesInput?.value || '').trim();
+  const dateLabel = bookingState.selectedDateIso ? formatPrettyDate(bookingState.selectedDateIso) : 'Por definir';
+  const timeLabel = bookingState.selectedTime
+    ? `${formatSlotRange(bookingState.selectedTime)} (${APPOINTMENT_DURATION_MIN} min)`
+    : `Por elegir (turno de ${APPOINTMENT_DURATION_MIN} min)`;
 
-  let message = `Hola Doc Anderson 🦷, quiero agendar una cita:\n\n`;
-  message += `👤 *Nombre:* ${name}\n`;
-  message += `🎯 *Paciente:* ${who}\n`;
-  message += `✨ *Tratamiento:* ${service}\n`;
-  message += `📅 *Día:* ${day}\n`;
-  message += `⏰ *Turno:* ${selectedShift}\n`;
+  let message = `Hola Doc Anderson 🦷, reservé una cita clínica:\n\n`;
+  message += `👤 *Paciente:* ${name}\n`;
+  message += `📱 *Celular:* ${phone}\n`;
+  if (dni) message += `🪪 *DNI / Edad:* ${dni}\n`;
+  message += `🎯 *Atención:* ${who}\n`;
+  message += `✨ *Servicio Clínico:* ${service}\n`;
+  message += `📅 *Fecha:* ${dateLabel}\n`;
+  message += `⏰ *Horario:* ${timeLabel}\n`;
   if (notes) {
-    message += `📝 *Consulta:* ${notes}\n`;
+    message += `📝 *Motivo / Notas:* ${notes}\n`;
   }
-  message += `\n¿Me confirma horarios disponibles por favor?`;
+  message += `\nPor favor confirmar mi cita. ¡Gracias!`;
 
   if (waLivePreview) {
     waLivePreview.textContent = message;
   }
+  if (summaryDateVal) {
+    summaryDateVal.textContent = dateLabel;
+  }
+  if (summaryTimeVal && selectedSlotBanner) {
+    if (bookingState.selectedTime) {
+      summaryTimeVal.textContent = `${formatSlotRange(bookingState.selectedTime)} (${APPOINTMENT_DURATION_MIN} min)`;
+      selectedSlotBanner.classList.remove('needs-slot');
+    } else {
+      summaryTimeVal.textContent = 'Elige una hora disponible en el paso 1B';
+      selectedSlotBanner.classList.add('needs-slot');
+    }
+  }
   return message;
 }
 
-shiftPills.forEach(pill => {
-  pill.addEventListener('click', () => {
-    shiftPills.forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    selectedShift = pill.getAttribute('data-shift');
-    buildBookingMessage();
-  });
-});
+function renderCalendarMonth() {
+  if (!calDaysGrid || !calMonthLabel) return;
+  const now = new Date();
+  const todayIso = toIsoDate(now);
+  const year = bookingState.viewYear;
+  const month = bookingState.viewMonth;
+  calMonthLabel.textContent = `${MONTHS_ES[month]} ${year}`;
 
-[patientNameInput, patientWhoSelect, patientServiceSelect, patientDaySelect, patientNotesInput].forEach(el => {
+  const minMonthKey = now.getFullYear() * 12 + now.getMonth();
+  const curMonthKey = year * 12 + month;
+  const maxMonthKey = minMonthKey + 3;
+  if (calPrevMonthBtn) calPrevMonthBtn.disabled = curMonthKey <= minMonthKey;
+  if (calNextMonthBtn) calNextMonthBtn.disabled = curMonthKey >= maxMonthKey;
+
+  const firstDay = new Date(year, month, 1);
+  const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const occupiedMap = getOccupiedSlotMap();
+
+  calDaysGrid.innerHTML = '';
+  for (let i = 0; i < startOffset; i++) {
+    const emptyEl = document.createElement('div');
+    emptyEl.className = 'cal-day-cell is-empty';
+    calDaysGrid.appendChild(emptyEl);
+  }
+
+  for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+    const dateObj = new Date(year, month, dayNum);
+    const iso = toIsoDate(dateObj);
+    const isSunday = dateObj.getDay() === 0;
+    const isPast = iso < todayIso;
+    const freeCount = countAvailableSlotsForDate(iso, occupiedMap);
+    const isFull = !isSunday && !isPast && freeCount === 0;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-day-cell';
+    btn.setAttribute('data-iso', iso);
+
+    if (isPast) btn.classList.add('is-past');
+    if (isSunday) btn.classList.add('is-closed');
+    if (isFull) btn.classList.add('is-full');
+    if (iso === todayIso) btn.classList.add('is-today');
+    if (iso === bookingState.selectedDateIso) btn.classList.add('is-selected');
+    if (isPast || isSunday) btn.disabled = true;
+
+    let metaText = `${freeCount} lib.`;
+    if (isPast) metaText = '—';
+    else if (isSunday) metaText = 'Cerr.';
+    else if (isFull) metaText = 'Lleno';
+
+    btn.innerHTML = `<span class="cal-dnum">${dayNum}</span><span class="cal-dmeta">${metaText}</span>`;
+    btn.addEventListener('click', () => {
+      bookingState.selectedDateIso = iso;
+      bookingState.selectedTime = '';
+      setBookingFeedback(null, '');
+      renderCalendarMonth();
+      renderTimeSlots();
+      buildBookingMessage();
+    });
+    calDaysGrid.appendChild(btn);
+  }
+}
+
+function renderSlotGroup(containerEl, slotList, occupiedMap, stats) {
+  if (!containerEl) return;
+  containerEl.innerHTML = '';
+  const iso = bookingState.selectedDateIso;
+
+  slotList.forEach(startHHMM => {
+    const key = `${iso}|${startHHMM}`;
+    const isOccupied = occupiedMap.has(key);
+    const isPast = isSlotPastOnDate(iso, startHHMM);
+    const isSelected = !isOccupied && !isPast && bookingState.selectedTime === startHHMM;
+
+    if (isOccupied) stats.occupied++;
+    else if (!isPast) stats.free++;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-btn';
+    btn.setAttribute('data-slot-time', startHHMM);
+
+    let pillText = 'Disponible';
+    if (isOccupied) {
+      btn.classList.add('is-occupied');
+      btn.disabled = true;
+      pillText = '🔴 Ocupado';
+    } else if (isPast) {
+      btn.classList.add('is-past');
+      btn.disabled = true;
+      pillText = 'Ya pasó';
+    } else if (isSelected) {
+      btn.classList.add('is-selected');
+      pillText = '✅ Elegido';
+    }
+
+    btn.innerHTML = `<span class="slot-time-main">${formatSlotRange(startHHMM)}</span><span class="slot-status-pill">${pillText}</span>`;
+    if (!isOccupied && !isPast) {
+      btn.addEventListener('click', () => {
+        bookingState.selectedTime = startHHMM;
+        setBookingFeedback(null, '');
+        renderTimeSlots();
+        buildBookingMessage();
+      });
+    }
+    containerEl.appendChild(btn);
+  });
+}
+
+function renderTimeSlots() {
+  const occupiedMap = getOccupiedSlotMap();
+  if (selectedDatePretty) {
+    selectedDatePretty.textContent = formatPrettyDate(bookingState.selectedDateIso);
+  }
+  const stats = { free: 0, occupied: 0 };
+  renderSlotGroup(morningSlotsGrid, MORNING_SLOTS, occupiedMap, stats);
+  renderSlotGroup(afternoonSlotsGrid, AFTERNOON_SLOTS, occupiedMap, stats);
+
+  if (slotsCountChip) {
+    slotsCountChip.textContent = `${stats.free} disponibles • ${stats.occupied} ocupadas`;
+    slotsCountChip.style.background = stats.free === 0 ? '#fef2f2' : '#ecfdf5';
+    slotsCountChip.style.color = stats.free === 0 ? '#b91c1c' : '#047857';
+    slotsCountChip.style.borderColor = stats.free === 0 ? '#fecaca' : '#a7f3d0';
+  }
+}
+
+function getMergedAdminAppointments() {
+  const byKey = new Map();
+  if (Array.isArray(bookingState.remoteAdminRows)) {
+    bookingState.remoteAdminRows.forEach(item => {
+      if (item && item.fecha && item.horaInicio) {
+        byKey.set(`${item.fecha}|${item.horaInicio}`, item);
+      }
+    });
+  }
+  bookingState.localAppointments.forEach(item => {
+    if (item && item.fecha && item.horaInicio) {
+      const k = `${item.fecha}|${item.horaInicio}`;
+      if (!byKey.has(k)) byKey.set(k, item);
+    }
+  });
+  return Array.from(byKey.values()).sort((a, b) => {
+    const ka = `${a.fecha} ${a.horaInicio}`;
+    const kb = `${b.fecha} ${b.horaInicio}`;
+    return ka < kb ? -1 : ka > kb ? 1 : 0;
+  });
+}
+
+function renderDoctorAdminPanel() {
+  const syncUrl = getActiveSyncUrl();
+  if (syncModeBadge) {
+    if (syncUrl) {
+      syncModeBadge.className = 'sync-pill is-cloud';
+      syncModeBadge.textContent = '🟢 Nube Google Sheets activa (todos los celulares)';
+    } else {
+      syncModeBadge.className = 'sync-pill is-local';
+      syncModeBadge.textContent = '🟡 Modo local (este navegador)';
+    }
+  }
+  if (cloudSyncUrlInput && !cloudSyncUrlInput.value && syncUrl) {
+    cloudSyncUrlInput.value = syncUrl;
+  }
+  if (!bookingState.doctorUnlocked) return;
+
+  const allRows = getMergedAdminAppointments().filter(r => r.estado !== 'Cancelada');
+  const todayIso = toIsoDate(new Date());
+  const clientCitas = allRows.filter(r => r.estado !== 'Bloqueado');
+  const todayCitas = allRows.filter(r => r.fecha === todayIso && r.estado !== 'Bloqueado');
+  const manualBlocks = allRows.filter(r => r.estado === 'Bloqueado');
+
+  if (kpiTotalCitas) kpiTotalCitas.textContent = String(clientCitas.length);
+  if (kpiTodayCitas) kpiTodayCitas.textContent = String(todayCitas.length);
+  if (kpiManualBlocks) kpiManualBlocks.textContent = String(manualBlocks.length);
+
+  const search = (adminSearchTextInput?.value || '').trim().toLowerCase();
+  const filterDate = (adminFilterDateInput?.value || '').trim();
+  const filtered = allRows.filter(row => {
+    if (filterDate && row.fecha !== filterDate) return false;
+    if (search) {
+      const hay = `${row.paciente} ${row.celular} ${row.dniEdad} ${row.servicio} ${row.notas}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  if (!doctorTableBody) return;
+  if (filtered.length === 0) {
+    doctorTableBody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:18px;">No hay citas registradas con este filtro todavía.</td></tr>';
+    return;
+  }
+
+  doctorTableBody.innerHTML = filtered.map(row => {
+    const isBlk = row.estado === 'Bloqueado';
+    const tagCls = isBlk ? 'st-blk' : 'st-conf';
+    const timeRange = `${row.horaInicio} - ${row.horaFin || addMinutesToHHMM(row.horaInicio, APPOINTMENT_DURATION_MIN)}`;
+    return `<tr>
+      <td><strong>${escapeHtml(row.fecha)}</strong></td>
+      <td>${escapeHtml(timeRange)}</td>
+      <td><strong>${escapeHtml(row.paciente)}</strong>${row.notas ? `<div style="font-size:0.74rem; color:#64748b;">${escapeHtml(row.notas)}</div>` : ''}</td>
+      <td>${escapeHtml(row.celular || '—')}</td>
+      <td>${escapeHtml(row.dniEdad || '—')}</td>
+      <td>${escapeHtml(row.servicio || '—')}</td>
+      <td><span class="doctor-status-tag ${tagCls}">${escapeHtml(row.estado || 'Confirmada')}</span></td>
+      <td><button type="button" class="btn-admin-sec" data-del-id="${escapeHtml(row.id)}" data-del-fecha="${escapeHtml(row.fecha)}" data-del-hora="${escapeHtml(row.horaInicio)}" style="padding:5px 9px; font-size:0.74rem; color:#b91c1c; border-color:#fecaca;">🗑️ Liberar</button></td>
+    </tr>`;
+  }).join('');
+}
+
+async function syncSlotsFromCloud() {
+  const url = getActiveSyncUrl();
+  if (!url) {
+    renderDoctorAdminPanel();
+    return;
+  }
+  try {
+    const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=slots&_t=${Date.now()}`);
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.slots)) {
+      bookingState.remoteSlots = data.slots;
+      if (bookingState.selectedDateIso && bookingState.selectedTime) {
+        const occ = getOccupiedSlotMap();
+        if (occ.has(`${bookingState.selectedDateIso}|${bookingState.selectedTime}`)) {
+          bookingState.selectedTime = '';
+        }
+      }
+      renderCalendarMonth();
+      renderTimeSlots();
+      buildBookingMessage();
+    }
+    if (bookingState.doctorUnlocked && bookingState.enteredPin) {
+      const admRes = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=adminList&pin=${encodeURIComponent(bookingState.enteredPin)}&_t=${Date.now()}`);
+      const admData = await admRes.json();
+      if (admData && admData.ok && Array.isArray(admData.appointments)) {
+        bookingState.remoteAdminRows = admData.appointments;
+      }
+    }
+    renderDoctorAdminPanel();
+  } catch (err) {
+    renderDoctorAdminPanel();
+  }
+}
+
+function downloadBlobFile(filename, mimeType, content) {
+  const blob = new Blob([content], { type: mimeType });
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+}
+
+function exportAppointmentsToExcel() {
+  const rows = getMergedAdminAppointments().filter(r => r.estado !== 'Cancelada');
+  const headers = [
+    'N°', 'Fecha', 'Día', 'Hora Inicio', 'Hora Fin', 'Duración (min)',
+    'Nombre Paciente', 'Celular / WhatsApp', 'DNI / Edad', 'Para Quién',
+    'Servicio Clínico', 'Motivo / Notas', 'Estado', 'Registrado El'
+  ];
+
+  const headerCells = headers.map(h =>
+    `<Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`
+  ).join('');
+
+  const dataRowsXml = rows.map((r, idx) => {
+    const endT = r.horaFin || addMinutesToHHMM(r.horaInicio, APPOINTMENT_DURATION_MIN);
+    const vals = [
+      { t: 'Number', v: idx + 1 },
+      { t: 'String', v: r.fecha || '' },
+      { t: 'String', v: r.diaLabel || formatPrettyDate(r.fecha) },
+      { t: 'String', v: r.horaInicio || '' },
+      { t: 'String', v: endT },
+      { t: 'Number', v: Number(r.duracionMin || APPOINTMENT_DURATION_MIN) },
+      { t: 'String', v: r.paciente || '' },
+      { t: 'String', v: r.celular || '' },
+      { t: 'String', v: r.dniEdad || '' },
+      { t: 'String', v: r.paraQuien || '' },
+      { t: 'String', v: r.servicio || '' },
+      { t: 'String', v: r.notas || '' },
+      { t: 'String', v: r.estado || 'Confirmada' },
+      { t: 'String', v: r.creadoEl || '' }
+    ];
+    return '<Row>' + vals.map(c =>
+      `<Cell><Data ss:Type="${c.t}">${escapeXml(c.v)}</Data></Cell>`
+    ).join('') + '</Row>';
+  }).join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="Header">
+   <Font ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#0F766E" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Citas_Doc_Anderson">
+  <Table>
+   <Row>${headerCells}</Row>
+   ${dataRowsXml}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+  downloadBlobFile(`Citas_DocAnderson_${toIsoDate(new Date())}.xls`, 'application/vnd.ms-excel;charset=utf-8', xml);
+}
+
+function exportAppointmentsToCsv() {
+  const rows = getMergedAdminAppointments().filter(r => r.estado !== 'Cancelada');
+  const headers = [
+    'N°', 'Fecha', 'Día', 'Hora Inicio', 'Hora Fin', 'Duración (min)',
+    'Nombre Paciente', 'Celular / WhatsApp', 'DNI / Edad', 'Para Quién',
+    'Servicio Clínico', 'Motivo / Notas', 'Estado', 'Registrado El'
+  ];
+  const csvEsc = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const lines = [headers.map(csvEsc).join(',')];
+  rows.forEach((r, idx) => {
+    const endT = r.horaFin || addMinutesToHHMM(r.horaInicio, APPOINTMENT_DURATION_MIN);
+    lines.push([
+      idx + 1,
+      r.fecha || '',
+      r.diaLabel || formatPrettyDate(r.fecha),
+      r.horaInicio || '',
+      endT,
+      r.duracionMin || APPOINTMENT_DURATION_MIN,
+      r.paciente || '',
+      r.celular || '',
+      r.dniEdad || '',
+      r.paraQuien || '',
+      r.servicio || '',
+      r.notas || '',
+      r.estado || 'Confirmada',
+      r.creadoEl || ''
+    ].map(csvEsc).join(','));
+  });
+  downloadBlobFile(`Citas_DocAnderson_${toIsoDate(new Date())}.csv`, 'text/csv;charset=utf-8', '\uFEFF' + lines.join('\r\n'));
+}
+
+if (calPrevMonthBtn) {
+  calPrevMonthBtn.addEventListener('click', () => {
+    bookingState.viewMonth--;
+    if (bookingState.viewMonth < 0) {
+      bookingState.viewMonth = 11;
+      bookingState.viewYear--;
+    }
+    renderCalendarMonth();
+  });
+}
+
+if (calNextMonthBtn) {
+  calNextMonthBtn.addEventListener('click', () => {
+    bookingState.viewMonth++;
+    if (bookingState.viewMonth > 11) {
+      bookingState.viewMonth = 0;
+      bookingState.viewYear++;
+    }
+    renderCalendarMonth();
+  });
+}
+
+[patientNameInput, patientPhoneInput, patientDniInput, patientWhoSelect, patientServiceSelect, patientNotesInput].forEach(el => {
   if (el) {
     el.addEventListener('input', buildBookingMessage);
     el.addEventListener('change', buildBookingMessage);
@@ -4955,12 +6264,302 @@ shiftPills.forEach(pill => {
 });
 
 if (sendWaBookingBtn) {
-  sendWaBookingBtn.addEventListener('click', () => {
+  sendWaBookingBtn.addEventListener('click', async () => {
+    if (bookingState.isSubmitting) return;
+    const name = (patientNameInput?.value || '').trim();
+    const phone = (patientPhoneInput?.value || '').trim();
+    const digits = phone.replace(/\D/g, '');
+
+    if (!bookingState.selectedDateIso) {
+      setBookingFeedback('error', '⚠️ Por favor selecciona una <strong>fecha</strong> en el calendario.');
+      return;
+    }
+    if (!bookingState.selectedTime) {
+      setBookingFeedback('error', '⚠️ Por favor elige una <strong>hora disponible</strong> (turnos de 45 minutos).');
+      return;
+    }
+    if (!name) {
+      setBookingFeedback('error', '⚠️ Por favor ingresa tu <strong>Nombre y Apellido</strong>.');
+      patientNameInput?.focus();
+      return;
+    }
+    if (digits.length < 6) {
+      setBookingFeedback('error', '⚠️ Ingresa un <strong>número de celular / WhatsApp válido</strong> para confirmar tu cita.');
+      patientPhoneInput?.focus();
+      return;
+    }
+
+    const occMap = getOccupiedSlotMap();
+    const slotKey = `${bookingState.selectedDateIso}|${bookingState.selectedTime}`;
+    if (occMap.has(slotKey) || isSlotPastOnDate(bookingState.selectedDateIso, bookingState.selectedTime)) {
+      setBookingFeedback('error', '🔴 Ese horario ya está <strong>ocupado</strong> o expiró. Por favor elige otro turno libre.');
+      bookingState.selectedTime = '';
+      renderTimeSlots();
+      buildBookingMessage();
+      return;
+    }
+
     const finalMsg = buildBookingMessage();
+    const newBooking = {
+      id: 'CITA-' + Date.now(),
+      fecha: bookingState.selectedDateIso,
+      diaLabel: formatPrettyDate(bookingState.selectedDateIso),
+      horaInicio: bookingState.selectedTime,
+      horaFin: addMinutesToHHMM(bookingState.selectedTime, APPOINTMENT_DURATION_MIN),
+      duracionMin: APPOINTMENT_DURATION_MIN,
+      paciente: name,
+      celular: phone,
+      dniEdad: (patientDniInput?.value || '').trim(),
+      paraQuien: patientWhoSelect?.value || 'Para mí (Adulto/Joven)',
+      servicio: patientServiceSelect?.value || 'Evaluación General',
+      notas: (patientNotesInput?.value || '').trim(),
+      estado: 'Confirmada',
+      creadoEl: new Date().toLocaleString('es-PE')
+    };
+
+    const syncUrl = getActiveSyncUrl();
+    if (syncUrl) {
+      bookingState.isSubmitting = true;
+      sendWaBookingBtn.disabled = true;
+      try {
+        const resp = await fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'reserve', ...newBooking })
+        });
+        const data = await resp.json();
+        if (!data || !data.ok) {
+          await syncSlotsFromCloud();
+          setBookingFeedback('error', `🔴 ${escapeHtml((data && data.error) || 'No se pudo reservar ese horario porque ya fue tomado.')}`);
+          return;
+        }
+        bookingState.remoteSlots.push({
+          id: newBooking.id,
+          fecha: newBooking.fecha,
+          horaInicio: newBooking.horaInicio,
+          horaFin: newBooking.horaFin,
+          estado: 'Confirmada'
+        });
+      } catch (err) {
+        setBookingFeedback('error', '⚠️ No se pudo conectar con la agenda en la nube. Intenta nuevamente.');
+        return;
+      } finally {
+        bookingState.isSubmitting = false;
+        sendWaBookingBtn.disabled = false;
+      }
+    }
+
+    bookingState.localAppointments.push(newBooking);
+    saveLocalBookings(bookingState.localAppointments);
+    if (Array.isArray(bookingState.remoteAdminRows)) {
+      bookingState.remoteAdminRows.push(newBooking);
+    }
+
+    const reservedDatePretty = newBooking.diaLabel;
+    const reservedTimeRange = formatSlotRange(newBooking.horaInicio);
+    bookingState.selectedTime = '';
+    renderCalendarMonth();
+    renderTimeSlots();
+    renderDoctorAdminPanel();
+    buildBookingMessage();
+
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalMsg)}`;
-    window.open(waUrl, '_blank', 'noopener');
+    setBookingFeedback(
+      'success',
+      `✅ <strong>¡Cita reservada correctamente!</strong><br/>` +
+      `📅 <strong>${escapeHtml(reservedDatePretty)}</strong> • ⏰ <strong>${escapeHtml(reservedTimeRange)} (45 min)</strong><br/>` +
+      `Ese horario ahora figura como <strong>🔴 Ocupado</strong> para otros pacientes.<br/>` +
+      `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="margin-top:10px; padding:10px 16px; font-size:0.86rem; display:inline-flex;">📲 Enviar constancia por WhatsApp ahora</a>`
+    );
+
+    try { window.open(waUrl, '_blank', 'noopener'); } catch (e) {}
   });
 }
+
+if (toggleDoctorAdminBtn && doctorAdminBox) {
+  toggleDoctorAdminBtn.addEventListener('click', () => {
+    doctorAdminBox.classList.toggle('is-open');
+  });
+}
+
+function attemptUnlockDoctor() {
+  const val = (doctorPinInput?.value || '').trim();
+  if (val !== BOOKING_ADMIN_PIN) {
+    if (doctorPinInput) {
+      doctorPinInput.style.borderColor = '#ef4444';
+      doctorPinInput.value = '';
+      doctorPinInput.placeholder = 'Clave incorrecta';
+    }
+    return;
+  }
+  bookingState.doctorUnlocked = true;
+  bookingState.enteredPin = val;
+  if (doctorPinGate) doctorPinGate.style.display = 'none';
+  if (doctorAdminContent) doctorAdminContent.style.display = 'block';
+  renderDoctorAdminPanel();
+  syncSlotsFromCloud();
+}
+
+if (unlockDoctorBtn) unlockDoctorBtn.addEventListener('click', attemptUnlockDoctor);
+if (doctorPinInput) {
+  doctorPinInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      attemptUnlockDoctor();
+    }
+  });
+}
+
+if (toggleCloudSetupBtn && doctorCloudBox) {
+  toggleCloudSetupBtn.addEventListener('click', () => {
+    doctorCloudBox.style.display = doctorCloudBox.style.display === 'none' ? 'block' : 'none';
+  });
+}
+
+if (saveCloudUrlBtn && cloudSyncUrlInput) {
+  saveCloudUrlBtn.addEventListener('click', async () => {
+    const val = cloudSyncUrlInput.value.trim();
+    try {
+      if (val) localStorage.setItem(BOOKING_CLOUD_URL_KEY, val);
+      else localStorage.removeItem(BOOKING_CLOUD_URL_KEY);
+    } catch (e) {}
+    await syncSlotsFromCloud();
+  });
+}
+
+if (syncNowBtn) syncNowBtn.addEventListener('click', syncSlotsFromCloud);
+if (exportExcelBtn) exportExcelBtn.addEventListener('click', exportAppointmentsToExcel);
+if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportAppointmentsToCsv);
+
+if (adminBlockDateInput) adminBlockDateInput.value = toIsoDate(new Date());
+if (adminBlockTimeSelect) {
+  adminBlockTimeSelect.innerHTML = ALL_CLINIC_SLOTS.map(t =>
+    `<option value="${t}">${formatSlotRange(t)}</option>`
+  ).join('');
+}
+
+if (adminBlockSlotBtn) {
+  adminBlockSlotBtn.addEventListener('click', async () => {
+    const bDate = (adminBlockDateInput?.value || '').trim();
+    const bTime = (adminBlockTimeSelect?.value || '').trim();
+    if (!bDate || !bTime) return;
+    const occ = getOccupiedSlotMap();
+    if (occ.has(`${bDate}|${bTime}`)) return;
+
+    const blkObj = {
+      id: 'BLK-' + Date.now(),
+      fecha: bDate,
+      diaLabel: formatPrettyDate(bDate),
+      horaInicio: bTime,
+      horaFin: addMinutesToHHMM(bTime, APPOINTMENT_DURATION_MIN),
+      duracionMin: APPOINTMENT_DURATION_MIN,
+      paciente: 'HORARIO BLOQUEADO (Doctor)',
+      celular: '—',
+      dniEdad: '—',
+      paraQuien: 'Bloqueo Manual',
+      servicio: 'No disponible (reservado directo)',
+      notas: (adminBlockNoteInput?.value || '').trim() || 'Bloqueado manualmente por el doctor',
+      estado: 'Bloqueado',
+      creadoEl: new Date().toLocaleString('es-PE')
+    };
+
+    const syncUrl = getActiveSyncUrl();
+    if (syncUrl) {
+      try {
+        const resp = await fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'block', pin: bookingState.enteredPin, ...blkObj })
+        });
+        const data = await resp.json();
+        if (!data || !data.ok) return;
+        bookingState.remoteSlots.push({
+          id: blkObj.id,
+          fecha: blkObj.fecha,
+          horaInicio: blkObj.horaInicio,
+          horaFin: blkObj.horaFin,
+          estado: 'Bloqueado'
+        });
+      } catch (e) { return; }
+    }
+
+    bookingState.localAppointments.push(blkObj);
+    saveLocalBookings(bookingState.localAppointments);
+    if (Array.isArray(bookingState.remoteAdminRows)) {
+      bookingState.remoteAdminRows.push(blkObj);
+    }
+    if (adminBlockNoteInput) adminBlockNoteInput.value = '';
+    if (bookingState.selectedDateIso === bDate && bookingState.selectedTime === bTime) {
+      bookingState.selectedTime = '';
+    }
+    renderCalendarMonth();
+    renderTimeSlots();
+    renderDoctorAdminPanel();
+    buildBookingMessage();
+  });
+}
+
+if (doctorTableBody) {
+  doctorTableBody.addEventListener('click', async e => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-del-id]') : null;
+    if (!btn) return;
+    const delId = btn.getAttribute('data-del-id');
+    const delFecha = btn.getAttribute('data-del-fecha');
+    const delHora = btn.getAttribute('data-del-hora');
+    const syncUrl = getActiveSyncUrl();
+
+    if (syncUrl && delId) {
+      try {
+        await fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', pin: bookingState.enteredPin, id: delId })
+        });
+      } catch (err) {}
+    }
+
+    bookingState.localAppointments = bookingState.localAppointments.filter(r =>
+      r.id !== delId && !(r.fecha === delFecha && r.horaInicio === delHora)
+    );
+    bookingState.remoteSlots = bookingState.remoteSlots.filter(r =>
+      r.id !== delId && !(r.fecha === delFecha && r.horaInicio === delHora)
+    );
+    if (Array.isArray(bookingState.remoteAdminRows)) {
+      bookingState.remoteAdminRows = bookingState.remoteAdminRows.filter(r =>
+        r.id !== delId && !(r.fecha === delFecha && r.horaInicio === delHora)
+      );
+    }
+    saveLocalBookings(bookingState.localAppointments);
+    renderCalendarMonth();
+    renderTimeSlots();
+    renderDoctorAdminPanel();
+    buildBookingMessage();
+  });
+}
+
+[adminSearchTextInput, adminFilterDateInput].forEach(el => {
+  if (el) {
+    el.addEventListener('input', renderDoctorAdminPanel);
+    el.addEventListener('change', renderDoctorAdminPanel);
+  }
+});
+if (adminClearFilterBtn) {
+  adminClearFilterBtn.addEventListener('click', () => {
+    if (adminSearchTextInput) adminSearchTextInput.value = '';
+    if (adminFilterDateInput) adminFilterDateInput.value = '';
+    renderDoctorAdminPanel();
+  });
+}
+
+// Inicializar calendario de citas
+bookingState.selectedDateIso = findInitialOpenDate();
+const initDateObj = parseIsoDate(bookingState.selectedDateIso);
+bookingState.viewYear = initDateObj.getFullYear();
+bookingState.viewMonth = initDateObj.getMonth();
+renderCalendarMonth();
+renderTimeSlots();
+buildBookingMessage();
+syncSlotsFromCloud();
 
 // 8. FAQ Accordion
 document.querySelectorAll('.faq-question').forEach(btn => {
